@@ -1,0 +1,24 @@
+WMES 2.0 – A98 IMPLEMENTATION NOTES
+
+Requirement
+- Incentive Damage must be calculated directly from existing Production Shortage records.
+- Cutting damage is the total original shortage quantity in pieces for the source Cutting production.
+- Falzoni damage is the shortage quantity converted to metres for the relevant SF Part using ARTICLE_CUT_PARTS master-data length values.
+
+Implementation
+1. Corrected the Cutting link key. ShortageRecord.sourceRunKey is written as ProductionRun.id by SfProductionController.recordCuttingDifferences; it is not ProductionRun.sfKey. ReportsController now joins Cutting shortage records using the numeric Production ID.
+2. For Falzoni, the report resolves each shortage's source Cutting ProductionRun, matches article, planning date, Plan and SL, resolves the planning article name, then matches the source Cutting Part and target SF Part in ARTICLE_CUT_PARTS master data.
+3. Falzoni damage metres = shortage original pieces × matching size/side length in mm ÷ 1000. This calculates the damage for the SF Part represented by each Falzoni production row, avoiding repeating the entire article's total on every SF Part row.
+4. DELETED shortage records are excluded. RESOLVED records remain part of historical damage because the original shortage was still generated. originalShortage is used so later allocation/resolution does not erase the production loss history.
+5. Existing incentive policy, eligibility and payout formulas are unchanged. The existing DAMAGE column receives damageQuantity and displays pcs for Cutting / m for Falzoni through outputUnit.
+
+Files changed
+- src/main/java/in/wmes/api/ReportsController.java
+
+Validation
+- Source structure and brace-balance checks completed.
+- Maven is not installed in this execution environment; Java compilation and live H2/database integration tests could not be run. Before deployment, back up the project and database, run `mvn clean test` and `mvn package`, then verify one known Cutting shortage and its mapped Falzoni SF Part against the Incentive screen and Excel export.
+
+Important assumptions
+- Existing sourceRunKey values created by the production workflow are numeric ProductionRun IDs.
+- ARTICLE_CUT_PARTS rows contain article, cuttingParts, sfPart1..sfPart7 and length{size}{side} fields, consistent with the existing shortage-linking implementation.

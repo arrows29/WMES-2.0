@@ -1,0 +1,33 @@
+WMES 2.0 – A81 to A83 update based on the uploaded A70-A80 source
+
+A81 – Supervisor Pie/Doughnut charts
+- Added a synchronized colour legend beside Pie and Doughnut charts.
+- Each legend item shows the X-axis category, value, unit and percentage contribution.
+- Doughnut centre shows the aggregate value.
+
+A82 – Planning completion calculation
+- Completion remains based on completed required SF/Cutting parts divided by total required parts.
+- Master-data Article matching now canonicalizes only a leading P<number>_ prefix on both sides.
+- Plan and SL tokens are parsed as complete key tokens to prevent partial matches (e.g. PLAN-1 matching PLAN-10).
+- P1/P2 plan identity and SL grouping remain separate.
+
+A83 – Machine-wise operator assignment
+- Added operator selection to the Assign Operations / Machine Availability table.
+- Assignment is persisted on the machine/date/shift record and copied to timestamped availability history.
+- Operator list is limited to active OPERATOR accounts for the selected machine section.
+- Previous operator assignment is offered as a carry-forward default for a later date when no current-date assignment exists.
+- Availability choices remain AVAILABLE / UNAVAILABLE; unavailable still requires a reason.
+
+Important implementation boundary:
+- This source update adds persistent machine-wise operator assignment and history. It does not yet enforce read-only assigned-operator auto-population in every Falzoni/Cutting production-start form or Machine Idle/Breakdown form. Those integrations require additional UI/backend wiring and should not be considered complete in this package.
+- A82 calculation changes are source-level corrections and must be validated against the user's live planning/master data.
+
+Database safety:
+- This ZIP deliberately excludes data/, data-backup/ and target/.
+- Keep the existing database and backup folders outside this source ZIP. Copy them into the project only after making an untouched backup.
+- application.properties still uses ./data/wmes2 by default and ddl-auto=update.
+
+Validation performed:
+- JavaScript syntax check with node --check.
+- ZIP integrity check.
+- Maven/Java compilation and live H2 integration tests were not run in this environment.

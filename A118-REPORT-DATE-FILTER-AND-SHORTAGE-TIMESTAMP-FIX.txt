@@ -1,0 +1,16 @@
+A118 – REPORT DATE FILTER AND SHORTAGE TIMESTAMP FIX
+
+1. Reports & Analytics date filtering
+- Production rows are selected using ProductionRun.startAt calendar date, not the planning date encoded in sfKey.
+- Shift-date iteration no longer rejects the previous calendar date when the production entry occurs after midnight in an overnight shift.
+- Shift windows are generated through the last actual end date of production records whose start timestamp falls in the selected date range. This preserves shift-segment clipping while allowing a selected production entry to continue into later shift/date segments.
+- Incentive report remains filtered by actual ProductionRun.startAt date.
+- Idle / breakdown rows remain filtered by actual idle start/entry date.
+
+2. Shortage timestamp
+- Supplementary shortage association now parses the SUPP-{id} token as a token, not only when it is the final suffix of sfKey.
+- The exact shortage ID is still required; primary production rows are not marked as shortage work.
+- The original ShortageRecord.createdAt timestamp is returned in shortageEntryTimestamps and shortageEntries for both Cutting and Falzoni supplementary runs, including resolved records.
+- The Reports & Analytics table and CSV export retain these timestamp fields.
+
+No production, planning, or shortage records are rewritten.

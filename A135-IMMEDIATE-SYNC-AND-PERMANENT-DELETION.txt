@@ -1,0 +1,20 @@
+A135 - Immediate Synchronisation and Permanent Deletion
+
+Plan deletion
+- Admin/supervisor plan deletion is transactional.
+- Finds production runs whose production key belongs to the selected planning date (date-prefixed Falzoni/Cutting keys, including supplementary runs).
+- Deletes shortage and excess-stock records associated by planDate or by sourceRunKey of those production runs.
+- Deletes the associated production runs and planning rows.
+- Incentive and Reports & Analytics values are derived from production/shortage/idle data in this source; removing the source records removes them from subsequent calculations. No separate persisted incentive/report entity was present in the inspected source.
+- Master Data is deliberately retained.
+
+Machine idle/breakdown bulk deletion
+- Admin-only preview and permanent delete endpoints are available under /api/falzoni/idle/bulk-delete.
+- Inclusive From/To dates are applied to MachineIdle.createdAt (the date the entry was recorded), not shift date or production planning date.
+- Admin Console includes date range selection, preview count, warning and a second confirmation before permanent deletion.
+- This bulk operation does not retain a snapshot/audit copy.
+
+Important validation limits
+- JavaScript syntax and ZIP integrity checked.
+- Maven/Java compilation and live database tests were not available in this environment.
+- Review the plan-key matching against production data in a database backup before using permanent deletion on live data.

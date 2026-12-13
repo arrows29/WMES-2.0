@@ -1,0 +1,20 @@
+WMES 2.0 – A99 IMPLEMENTATION NOTES
+
+Scope
+- Corrected only the Overview dashboard's section-wise SHORTAGE ARTICLES PENDING counts.
+- Existing Falzoni-to-Cutting shortage workflow and all shortage allocation/completion endpoints are unchanged.
+
+Dashboard counting rules
+- Falzoni count includes distinct articles with remaining shortage quantity > 0 and status PENDING, AWAITING_FALZONI, or IN_SUPPLEMENTARY_FALZONI.
+- Cutting count includes distinct articles with remaining shortage quantity > 0 and status AWAITING_CUTTING. This status is set by the existing workflow only after supplementary Falzoni is completed.
+- RESOLVED and DELETED records, zero-remaining records, and statuses belonging to the other stage are not counted.
+- Article codes are normalized to uppercase for distinct counting so case-only variations do not inflate the KPI.
+
+Files changed
+- src/main/java/in/wmes/api/DashboardController.java
+
+Workflow preservation
+- No changes were made to ShortageRecord, SfProductionController, ShortageExcessController, shortage linking, allocation, or completion logic.
+
+Validation
+- Source-level checks performed. Run `mvn clean test` and `mvn package` in the user's environment and verify the Overview after clearing a Falzoni shortage: Falzoni count should decrease, while Cutting count should show the same article until Cutting is completed.

@@ -1,0 +1,24 @@
+WMES A65-A67 DEVELOPMENT STATUS
+Baseline: latest uploaded WMES-2.0-development project ZIP.
+
+Implemented in this development bundle:
+- A66 partial: removed the backend 30-minute machine-availability lock. Availability can be edited after shift start.
+- A66 partial: unchanged availability + remarks are not re-written to history when an existing shift record is unchanged.
+- A67: Shop Floor sidebar label changed from "Machine Idle" to "Idle / Breakdown".
+- A66 navigation partial: removed the standalone Machine Availability item from Shop Floor and moved its existing page entry under Overview as "Assign Operations".
+- The underlying machine-availability route and history/calculation endpoints are retained.
+
+NOT YET IMPLEMENTED / NOT PRODUCTION READY:
+- A65 full Article-card status classification from all required sub-parts for Falzoni and Cutting (not included in this bundle).
+- A66 machine-wise assignment dialog with operator and availability dropdowns.
+- Persistent operator assignment history and carry-forward across shifts.
+- Automatic read-only operator mapping in Production Entry and Machine Idle based on machine + effective timestamp.
+- A66 time-segment calculation for multiple availability/operator changes (existing calculation endpoint still summarizes latest per machine/shift).
+
+Database:
+- The uploaded ZIP included H2 database files. They are intentionally excluded from this release. Keep your current data folder untouched.
+
+Validation:
+- JavaScript syntax check performed with Node.js.
+- ZIP integrity checked after packaging.
+- Maven build and live database migration/testing were not performed.

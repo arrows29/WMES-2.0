@@ -1,0 +1,14 @@
+A114 – AUTO CURRENT SHIFT SELECTION FIX
+
+Problem:
+Machine Availability and Idle/Breakdown defaulted to the first configured shift because the UI selected matchedShifts[0]. The API returns configured shifts sorted by start time, so the first item is not necessarily the shift active at the current factory time.
+
+Fix:
+- Select the shift explicitly marked isCurrent by the server.
+- Fall back to the shift matching the server-provided currentShift name.
+- Use that matched shift's shiftDate, including the previous calendar date for an overnight shift.
+- Preserve manual shift selection after the form/page loads.
+- Normal Cutting/Falzoni and supplementary Falzoni shift selection continues to use the existing current-shift option builder.
+
+Scope:
+Machine Availability page and New Idle/Breakdown Entry default shift selection. No production records, shift definitions, assignment history, or calculation rules are changed.

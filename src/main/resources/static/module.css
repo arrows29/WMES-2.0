@@ -1,0 +1,41 @@
+
+
+
+/* AAAB – polished machine-wise Currently Running interface */
+.monitor-section-group{margin:8px 0 26px}
+.monitor-section-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid #e5eaf1}
+.monitor-section-heading h3{margin:0;font-size:15px;color:#1d2939}
+.monitor-section-heading span{font-size:10px;color:#7b8798;font-weight:700}
+.machine-monitoring-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:stretch}
+.monitor-machine-card{background:#fff;border:1px solid #dfe6ef;border-radius:13px;padding:15px;box-shadow:0 3px 12px rgba(20,35,60,.045);min-width:0}
+.monitor-machine-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid #edf1f6}
+.monitor-machine-section{font-size:8px;font-weight:900;letter-spacing:1px;color:#8491a4}
+.monitor-machine-head h3{margin:5px 0 0;font-size:16px;color:#1f2d40}
+.machine-status-badge{display:inline-flex;align-items:center;border-radius:999px;padding:6px 10px;font-size:9px;font-weight:900;letter-spacing:.04em;white-space:nowrap;background:#eef2f7;color:#53657d}
+.machine-status-badge.running{background:#dcfce9;color:#087443}
+.machine-status-badge.breakdown{background:#fee2e2;color:#b42335}
+.machine-status-badge.idle{background:#fff1d6;color:#925900}
+.machine-status-badge.stopped{background:#edf1f6;color:#53657d}
+.monitor-no-production{display:flex;align-items:center;justify-content:center;min-height:76px;margin-top:12px;padding:16px;border:1px dashed #d9e1eb;border-radius:9px;background:#fafbfd;color:#68778c;font-size:12px;font-weight:700}
+.monitor-run-list{display:grid;gap:9px;margin-top:12px}
+.monitor-run{display:grid;gap:6px;padding:12px;border:1px solid #e7edf4;border-radius:9px;background:#f8fafc}
+.monitor-run-type{font-size:8px;font-weight:900;letter-spacing:.8px;color:#8491a4}
+.monitor-run>b{font-size:13px;color:#24344a}
+.monitor-run-meta{font-size:10px;color:#718096;overflow-wrap:anywhere}
+.monitor-run-meta span{padding:0 3px;color:#a0aaba}
+.monitor-run .mini{justify-self:start;margin-top:3px}
+.monitor-event{margin-top:12px;padding:12px;border-radius:9px;border:1px solid #e9edf3}
+.monitor-idle{background:#fffaf0;border-color:#f2dfb8}
+.monitor-breakdown{background:#fff5f5;border-color:#f3caca}
+.monitor-event-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.monitor-event-heading b{font-size:12px;color:#27364a}
+.monitor-event-heading span{font-size:8px;font-weight:900;letter-spacing:.6px;color:#8a5a12;background:#ffedc7;border-radius:20px;padding:4px 7px}
+.monitor-breakdown .monitor-event-heading span{color:#a12632;background:#fee2e2}
+.monitor-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.monitor-detail-grid>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.monitor-detail-grid small{font-size:8px;font-weight:900;letter-spacing:.7px;color:#8b97a8}
+.monitor-detail-grid b{font-size:10px;color:#46556a;overflow-wrap:anywhere}
+.monitor-remarks{grid-column:1/-1;padding:9px;background:rgba(255,255,255,.7);border-radius:7px}
+.monitor-remarks span{font-size:10px;color:#536176;overflow-wrap:anywhere}
+.monitor-card-actions{display:flex;justify-content:flex-end;margin-top:10px}
+@media(max-width:600px){.machine-monitoring-grid{grid-template-columns:1fr}.monitor-detail-grid{grid-template-columns:1fr 1fr}.running-toolbar{align-items:flex-start;flex-direction:column}.running-toolbar .filter-row{width:100%}}

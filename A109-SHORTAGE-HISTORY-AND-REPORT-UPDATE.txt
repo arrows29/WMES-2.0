@@ -1,0 +1,11 @@
+A109 – Historical Shortage Visibility Across Production History and Reports
+
+1. Cutting and Falzoni production history now display a shortage flag based on all non-deleted shortage records, including RESOLVED records. The live open-shortage workflow continues to use the existing /api/shortage-excess/shortages endpoint and is unchanged.
+2. Added /api/reports/shortage-flags to associate historical shortages with source Cutting production IDs and their corresponding Falzoni production records using the existing article / plan / SL / SF-part master-data relationship.
+3. Shift-wise Reports & Analytics now loads all non-deleted shortage records. Damage is based on original shortage quantity, so resolving or closing the shortage does not erase the historical damage from reports.
+4. Cutting damage is reported in PCS. Falzoni damage is converted to metres using the matching ARTICLE_CUT_PARTS length for the corresponding size-side.
+5. Added SHORTAGE and shortage status fields to Shift-wise Production & Machine Performance. Rows show YES · OPEN or YES · RESOLVED, and the damage quantity remains visible.
+6. Reports & Analytics chart/KPI calculations continue to use the report rows' damageQuantity, which now includes resolved historical shortages.
+7. Deleted shortage records remain excluded. The operational open-shortage queue, allocation, supplementary production and resolution workflow are not changed.
+
+Validation performed: node --check on src/main/resources/static/app.js; ZIP integrity check. Maven build not run because Maven and Maven Wrapper are unavailable in this environment.

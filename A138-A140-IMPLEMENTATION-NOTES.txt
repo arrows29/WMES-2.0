@@ -1,0 +1,26 @@
+WMES 2.0 – A138 / A139 / A140
+
+A138 – Mobile responsive interface
+- Added application-wide tablet and phone breakpoints.
+- Sidebar navigation becomes a horizontally scrollable mobile navigation bar.
+- Content, cards, filters, forms, tables and modal dialogs adapt to narrow screens.
+- Long tables can be scrolled within their available width; modals use viewport-height scrolling.
+- Desktop layout remains the default above the responsive breakpoints.
+
+A139 – Operator machine selection
+- Added GET /api/machine-availability/my-machines for authenticated OPERATOR accounts.
+- Returns only active machines assigned to the signed-in operator for the requested date, shift and section, where availability is AVAILABLE.
+- On Cutting and Falzoni start forms, the machine list is refreshed for operator accounts; one assigned machine is auto-selected and multiple assigned machines are shown in a restricted dropdown.
+- No assignment disables machine selection and production submission and displays a supervisor-contact message.
+- Supervisor/admin accounts retain the existing machine list.
+- Note: assignment lookup is based on the saved machine/shift assignment record for the selected shift. Existing backend production-start validation has not been extended in this update; server-side enforcement of operator-to-machine assignment should be added before production deployment.
+
+A140 – Unresolved shortage colour
+- Cutting and Falzoni article/part cards receive an explicit has-open-shortage state whenever outstanding shortage quantity is present.
+- The state overrides normal status colours and displays yellow until the shortage is fully resolved.
+- Existing manual colour behaviour is not altered when there is no open shortage.
+
+Validation performed:
+- node --check src/main/resources/static/app.js
+- ZIP archive integrity check
+- Maven compile and live application/database tests were not performed in this environment.

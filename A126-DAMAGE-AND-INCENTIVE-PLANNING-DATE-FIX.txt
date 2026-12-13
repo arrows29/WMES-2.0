@@ -1,0 +1,10 @@
+WMES 2.0 — A126
+
+1. Damage is now sourced only from ShortageRecord rows whose sourceRunKey exactly equals the current ProductionRun ID.
+2. The SUPP-{shortageId} token is treated only as a link to existing supplementary work, not as evidence that the supplementary run generated a new shortage. This prevents previously recorded shortage damage from being repeated in later supplementary production.
+3. If a production run has no new shortage record of its own, its damage quantity is zero. Existing actual output remains unchanged.
+4. Cutting damage remains in pieces. Falzoni damage remains converted to metres using the matching Article/Cutting Part/SF Part/size-side master length, but only for new shortage records sourced by that exact run.
+5. Operator Incentive Details replaces Production ID with Planning Date. Production Entry Date remains a separate column. Plan No. and SL No. remain visible.
+6. Incentive JSON now supplies planningDate from the production record's original planning-date token, while shiftDate remains the assigned shift date.
+
+Validation: source-level patch applied. JavaScript syntax and ZIP integrity checks are required. Maven compilation/live database tests are not claimed.

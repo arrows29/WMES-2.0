@@ -1,0 +1,10 @@
+A108 — SHIFT REPORT DAMAGE CORRECTION
+
+1. Shift Performance damage now reads outstanding ShortageRecord.remainingShortage values, excluding deleted/resolved/zero-balance records.
+2. Cutting damage is reported in pieces (pcs), linked to the source ProductionRun ID.
+3. Falzoni damage is reported in metres (m), converting the linked open cutting shortage balance using the matching ARTICLE_CUT_PARTS master length for the Article, Cutting Part, SF Part, and size-side.
+4. Damage is apportioned across overlapping shift segments using the same productive-time share as the shift output, avoiding repeated full-damage counting across shifts.
+5. The Shift Performance table now labels damage with its unit (pcs or m).
+6. Existing A107 shift-window clipping remains unchanged. The A108 change is limited to Shift Performance reporting; the separate Incentive report damage calculation is unchanged.
+
+Validation performed: JavaScript syntax check and ZIP integrity check. Maven compilation was not available in this environment.

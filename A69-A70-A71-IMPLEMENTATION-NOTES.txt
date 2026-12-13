@@ -1,0 +1,12 @@
+WMES A69 / A70 / A71 SOURCE UPDATE
+
+A69: Incentive report rows expose production-run identity, segment timestamps, actual rate/minute and standard rate/minute.
+A70: Overview KPI cards are compacted. Supervisor View adds selectable section, chart type, X axis, Y axis and date range. Chart data is sourced from /api/reports/shift-performance.
+A71: Adds TIME_STUDY_RATE payout method. Basic incentive is fixedAmount, additional rate is amountPerUnit, and maxPayout caps each production row. Eligibility requires actual rate to meet/exceed the Time Study rate. Incentive rows remain individual records; no operator output pooling is introduced.
+
+IMPORTANT VALIDATION NOTES
+- Source was modified from the latest project ZIP available in this conversation.
+- Existing H2 data directory is excluded from this release.
+- Maven compilation and live database tests have not been run in this environment.
+- Planned output in the supervisor chart uses the shift-performance API's Time Study expected-output field; this is a standard-based reference, not a direct plan-row aggregation.
+- Verify each production run has correct operator, start/end times and Time Study mapping before relying on incentive amounts.

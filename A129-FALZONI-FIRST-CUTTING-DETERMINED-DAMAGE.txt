@@ -1,0 +1,22 @@
+WMES 2.0 - A129: FALZONI-FIRST / CUTTING-DETERMINED SHORTAGE DAMAGE
+
+Workflow rule
+1. Falzoni production is completed first. No shortage is created or calculated at this stage because the actual accepted piece quantity is not yet known.
+2. Cutting completion compares the planned size/side piece quantities with the actual accepted piece quantities in the Cutting quantity breakdown.
+3. A shortage is created against the exact Cutting production run that determines it. Its original quantity is stored in pieces.
+4. Reports and Incentives show that same shortage on the corresponding Falzoni SF Part production row, converted to metres using the matching ARTICLE_CUT_PARTS length{size}{side} value. The Cutting row continues to show pieces.
+5. The historical damage uses ShortageRecord.originalShortage, so resolving the shortage later does not erase the original damage event.
+6. A supplementary Falzoni/Cutting cycle is matched only to the same _SUPP-{shortageId} cycle. Processing an existing shortage does not count that old shortage as newly generated damage.
+7. Primary and supplementary production identities are matched by Article, planning date, Plan, SL, SF Part-to-Cutting-Part master association, and supplementary-cycle token.
+
+Implementation
+- Updated ReportsController.calculateDamageQuantity.
+- Cutting damage remains sourced from shortage records whose sourceRunKey is the exact Cutting run ID, measured in pcs.
+- Falzoni damage is now sourced from the corresponding Cutting run's shortage records and converted to metres for the exact matching Falzoni SF Part row.
+- The initial shortage creation logic remains at Cutting completion; no shortage is created by the initial Falzoni completion.
+- Existing shortage association tokens are not treated as new damage.
+
+Validation status
+- Source inspection and patch application completed.
+- Maven compilation was attempted but could not run because Maven is not installed in this environment.
+- No live database or UI test is claimed. Please run the project build and verify with a primary and supplementary production example before deploying.

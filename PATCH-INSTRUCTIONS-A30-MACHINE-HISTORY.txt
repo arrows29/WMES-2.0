@@ -1,0 +1,26 @@
+WMES 2.0 — MACHINE AVAILABILITY HISTORY PATCH
+
+This update is the new Machine Availability History requirement. The user has previously used the label A30 for Inventory & Shortage fields, so this patch is identified as A30-Machine-Availability-History to distinguish the module.
+
+Files:
+- src/main/java/in/wmes/domain/MachineAvailabilityHistory.java (new)
+- src/main/java/in/wmes/repo/MachineAvailabilityHistoryRepository.java (new)
+- src/main/java/in/wmes/api/MachineAvailabilityController.java (replace)
+- app.js-machine-history.patch (apply only the shown app.js hunks; do NOT replace the whole app.js because it may contain A20-A29 changes)
+
+Behavior:
+- Every successful Save writes a separate immutable history snapshot (machine, section, availability date, shift, availability, remarks, timestamp, username).
+- The current availability record continues to work as before.
+- History shows the latest 300 save events.
+- Delete is shown only to Admin; backend enforces ROLE_ADMIN.
+- Deleting history does not change the current availability setting.
+- Hibernate ddl-auto=update creates the new history table automatically; no existing tables are dropped.
+
+Installation:
+1. Stop WMES and back up MachineAvailabilityController.java and app.js.
+2. Copy the three Java files to their matching paths (two are new; controller replaces existing).
+3. Apply app.js-machine-history.patch from project root. It is a unified diff; use `git apply .\app.js-machine-history.patch` if Git is installed. If Git is unavailable, use the patch hunks as a targeted edit; do not overwrite app.js with a baseline copy.
+4. Run `mvn clean package`, then `mvn spring-boot:run`.
+5. Verify saving a machine availability record creates a new row in Machine Availability History. Save a second change and confirm both events appear. Test Admin delete and confirm current setting remains unchanged.
+
+No database file is included. Back up data/wmes2.mv.db before first startup. Maven compilation/live DB test was not run in the generation environment.

@@ -1,0 +1,11 @@
+A110 – Shortage Entry Timestamp and Full Details in Shift Report
+
+1. Shift-wise Production & Machine Performance now returns linked historical shortage entries for each Cutting and Falzoni production row.
+2. Each shortage entry includes its recorded creation timestamp, Article, Cutting Part, Size/Side, original shortage quantity, remaining quantity and current historical status.
+3. Resolved shortage records remain visible with their original entry timestamp and final remaining quantity/status; deleted records remain excluded.
+4. Cutting shortage quantities are labelled in PCS. Falzoni shortage reporting retains its metre-based damage display; the detail list also preserves the original shortage record values.
+5. The report UI displays separate Shortage Entry Timestamp and Shortage Details columns. CSV export serializes the linked shortage detail list as JSON so timestamp/detail values are retained.
+6. Shortage association follows the existing A109 linkage rules for source Cutting production and related Falzoni SF Part; the operational shortage workflow is unchanged.
+7. Updated static asset cache version to A110.
+
+Validation: Node syntax check and ZIP integrity check. Maven compilation not run unless available in the build environment.

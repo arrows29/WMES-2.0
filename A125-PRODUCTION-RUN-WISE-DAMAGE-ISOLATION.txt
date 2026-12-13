@@ -1,0 +1,24 @@
+WMES 2.0 — A125
+PRODUCTION-RUN-WISE DAMAGE ISOLATION
+
+Implemented in ReportsController.java:
+
+1. Damage is no longer aggregated across production runs merely because Article, Plan, SL, Cutting Part, or SF Part match.
+2. A normal production row receives damage only from shortage records whose sourceRunKey exactly equals that ProductionRun ID.
+3. A supplementary production row may receive damage only from the exact shortage ID embedded in its SUPP-{shortageId} sfKey. The shortage is not fanned out to other matching production rows.
+4. Cutting damage is reported in pieces using the original shortage quantity.
+5. Falzoni damage is reported in metres by converting the exact linked shortage quantity using the ARTICLE_CUT_PARTS master length for the target run's SF Part and the shortage's Cutting Part/size-side.
+6. A run with no shortage created by it and no exact supplementary shortage association displays zero damage. Previously recorded shortage balances are not carried forward as fresh damage on later runs.
+7. Resolved shortage history remains available for its originating or explicitly linked run. Deleted shortage records are excluded.
+8. Existing report columns, shortage YES/NO flag behavior, shift segmentation, and output allocation are retained.
+
+Important data assumption:
+- ShortageRecord.sourceRunKey must contain the exact originating ProductionRun ID for a newly generated shortage.
+- Supplementary run sfKey must contain SUPP-{shortageId} for the exact supplementary association.
+- Falzoni metre conversion requires a matching ARTICLE_CUT_PARTS master row and length{sizeSide} value. If the master mapping is absent, Falzoni damage is zero rather than an unrelated aggregate.
+
+Validation:
+- Source-level review completed.
+- ZIP integrity checked after packaging.
+- JavaScript syntax checked (frontend unchanged).
+- Maven/Spring compilation and live database tests were not run in this environment; verify against a backup database before production use.

@@ -1,0 +1,24 @@
+A134 - AUTOMATIC SHIFT AND OPERATOR ASSIGNMENT AT PRODUCTION START AND COMPLETION
+
+Scope
+- Applies to Falzoni and Cutting production.
+- Shift is resolved from the actual timestamp entered by the user and active Shift Definitions in Admin Console.
+- Overnight shifts use the date on which the shift started for machine/operator assignment lookup.
+- Operator is resolved from timestamped Machine Availability History for the matching machine, shift and shift date. If no history exists for that assignment, the matching Machine Shift Availability record is used as a legacy fallback.
+- A missing machine assignment, operator assignment or configured shift is represented as NOT ASSIGNED.
+
+Production start
+- The start form shows read-only automatic Shift and Operator at Start fields.
+- Changing the machine or Production Start Date & Time refreshes the displayed assignment.
+- The server independently resolves and stores the start shift and operator; client-supplied shift/operator values are not trusted.
+
+Production completion
+- The completion form shows read-only Operator at Completion and Completion Shift fields.
+- Changing Production End Date & Time refreshes both values using the same server-side resolver.
+- On completion, the server independently resolves and stores completion operator and completion shift.
+- ProductionRun retains the original shift/operator at start and adds completion_shift_name and completionOperatorName for the end timestamp.
+
+Validation
+- JavaScript syntax checked with node --check.
+- ZIP archive integrity checked after packaging.
+- Maven/Java compilation and live database/UI tests were not run because Maven is not installed in this environment.

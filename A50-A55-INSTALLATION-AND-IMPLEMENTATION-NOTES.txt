@@ -1,0 +1,37 @@
+WMES 2.0 — CONSOLIDATED A50–A55 PATCH
+
+BASELINE
+This patch was prepared from the uploaded WMES-2.0-development (5)(4).zip source tree.
+It includes the A48/A49 incentive dropdown and reporting/chart work as the base for the new A50–A55 changes.
+
+CHANGES
+A50 — Remove the Admin Console page-introduction header and description; retain Refresh.
+A51 — Let Shift Timings panel size to its content; cap the Machines list and provide its own vertical scrollbar.
+A52 — Include Machine Idle records in Reports & Analytics independently of production-run overlap. Idle intervals are unioned per machine/shift to avoid double-counting overlapping entries; idle rows are displayed separately from production rows. The captured shift/date on the idle record is used for report attribution.
+A53 — Improve graph configuration layout, labels, spacing, focus state and responsive behaviour.
+A54 — Extend incentive calculation to Falzoni metres and Cutting pieces. Cutting requires a CUTTING Time Study standard in PCS_PER_HOUR. Legacy Cutting standards saved with length units are treated as missing until corrected; incompatible per-metre/per-piece payout methods are not paid.
+A55 — Add authorised Delete action to Idle History. Backend permission enforcement is provided by the existing ModulePermissionInterceptor (idle.delete). Before deletion, a snapshot is written to a new machine_idle_deletion_audit table.
+
+INSTALLATION
+1. Stop WMES.
+2. Back up the entire project folder and data/wmes2.mv.db.
+3. Extract this ZIP into the project root (the directory containing pom.xml), allowing the listed source files to be replaced.
+4. Do not copy, replace, or delete the data/ directory.
+5. Start a PowerShell window in the project root and run:
+
+   mvn clean package
+   mvn spring-boot:run
+
+6. Open WMES and hard-refresh with Ctrl+F5.
+
+DATABASE
+No existing database file is included. Hibernate ddl-auto=update will create the new machine_idle_deletion_audit table. Existing Machine Idle records are not deleted or rewritten.
+
+IMPORTANT CUTTING INCENTIVE SETUP
+For every Cutting Article + Cutting Part that should be eligible for incentive, open Time Study and create/update a standard using Pieces / Hour (pcs/hr). A previous Cutting standard stored in mm/s, cm/s, m/s, mm/min, cm/min or m/min is not silently interpreted as pieces; it is flagged as an invalid/missing Cutting standard until a valid pcs/hr standard is saved.
+
+VALIDATION STATUS
+- JavaScript syntax check: passed with Node.js.
+- ZIP integrity: checked after packaging.
+- Maven compilation and live application/database testing: not run in this environment (Maven is unavailable).
+- Review the Maven output after installation before using the patch in live production.

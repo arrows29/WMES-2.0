@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: wmes-2-0
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: WMES_BOOTSTRAP_PASSWORD
+        sync: false

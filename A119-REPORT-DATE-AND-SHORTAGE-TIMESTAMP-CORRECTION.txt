@@ -1,0 +1,36 @@
+WMES 2.0 — A119
+Reports & Analytics: actual production-entry date and shortage timestamp correction
+
+Changes carried forward from A118 and corrected in A119:
+
+1. Actual production-entry date visibility
+   - Shift Performance report continues to filter ProductionRun records by the calendar date of ProductionRun.startAt.
+   - Each production row now exposes productionEntryDate, productionStartAt and productionEndAt separately from the shift-clipped segment start/end and shiftDate.
+   - The report table displays both Shift Date and Production Entry Date so an overnight shift's previous-day shift label cannot be mistaken for the production-entry date.
+   - Incentive report output exposes the actual production-entry date and its date column is labelled accordingly.
+   - Date-based management graph grouping uses productionEntryDate, while shiftDate remains available for shift traceability.
+   - Idle/breakdown rows expose entryDate separately from shiftDate.
+
+2. Shortage timestamp association
+   - Shortage entry time is read from persisted ShortageRecord.createdAt.
+   - Supplementary Falzoni and supplementary Cutting rows are associated to the exact shortage ID embedded in the SF key.
+   - The supplementary shortage ID parser accepts the SUPP-{id} token independent of underscore placement and common token separators.
+   - Primary production rows remain NO; only the supplementary production row carrying the matching shortage ID is marked YES.
+   - Resolved shortage records remain reportable; DELETED records remain excluded.
+
+3. Data integrity
+   - No database records are rewritten or migrated by this update.
+   - Existing records with a missing/invalid createdAt cannot have their original timestamp reconstructed by application code. New shortage records already populate createdAt when created.
+
+Validation performed:
+   - JavaScript syntax check with node --check: passed.
+   - Supplementary shortage-ID parsing cases: 5/5 passed.
+   - ZIP integrity check: performed after packaging.
+   - Maven/Spring Boot compile was not run because Maven and a Maven wrapper are not present in this environment. Run mvn clean install (or the project's Maven wrapper) on the target Windows machine before deployment.
+
+Deployment:
+   1. Back up the current WMES project and database.
+   2. Extract this ZIP, replacing the existing source folder with the included consolidated source.
+   3. From the project root run: mvn clean install
+   4. If the build succeeds run: mvn spring-boot:run
+   5. Verify Reports & Analytics using records with different Plan Date and Production Start Date, including an overnight shift, and supplementary Falzoni/Cutting runs carrying SUPP-{shortageId}.

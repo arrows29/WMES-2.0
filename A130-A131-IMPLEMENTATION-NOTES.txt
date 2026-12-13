@@ -1,0 +1,19 @@
+A130 + A131 IMPLEMENTATION NOTES
+
+A130 — Management Graph expand/collapse
+- Management Graph is collapsed by default in Reports & Analytics.
+- A dedicated arrow control expands the graph controls and chart only after click.
+- Clicking again collapses the section. The control exposes aria-expanded and aria-controls.
+- Other report filters, KPI cards, and shift-wise report table remain visible.
+
+A131 — Article image in Master Data and production grid cards
+- Master Data Add/Edit form accepts JPG, PNG, and WEBP article images (maximum 3 MB).
+- Image preview is displayed in a 1:1 square. Images are stored with the article master-data row and retained when editing unless removed/replaced.
+- A dedicated /api/master-data/article-images endpoint returns article-to-image mappings for the planning cards.
+- Falzoni and Cutting article cards display the matching article image as a 64 x 64 square beside article/SL details, preserving the existing multi-column grid and status colours.
+- Images use object-fit: contain to avoid distortion. Cards without an uploaded image show a neutral placeholder.
+
+Validation performed
+- JavaScript syntax checked with Node.js (node --check).
+- Maven/Java build was not run because Maven and a Maven wrapper are not present in this environment.
+- No live browser/database integration test was available in this environment.

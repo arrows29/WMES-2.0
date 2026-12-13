@@ -1,0 +1,9 @@
+A113 – Shortage touched-state and timestamp correction
+
+1. A shortage created automatically at primary Cutting completion remains NO in production history and Shift-wise Reports while its status is PENDING.
+2. Once supplementary Falzoni or supplementary Cutting work is started, linked original Cutting and matching Falzoni production rows show YES.
+3. Resolved shortages remain historically visible as YES after supplementary work has been performed.
+4. Production history now includes Shortage Entry Timestamp for both Cutting and Falzoni.
+5. Shift-wise Production & Machine Performance continues to show shortage timestamp/details for touched shortage records.
+6. Shortage creation timestamp is explicitly initialized in Asia/Kolkata at persistence when absent.
+7. No shortage workflow, allocation, plan-linking, or production completion rules are changed.

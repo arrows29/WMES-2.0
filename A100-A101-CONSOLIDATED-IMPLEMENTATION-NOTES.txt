@@ -1,0 +1,21 @@
+WMES 2.0 - CONSOLIDATED UPDATE A100 + A101
+
+A100 - Production machine/operator assignment independent of Plan Date
+- Production Plan Date remains stored in the planning key and production record for traceability.
+- Active configured shifts are offered in the Cutting and Falzoni production start forms instead of only the shift active at page-load time.
+- Machine availability lookup is based on the actual Production Start Date & Time plus the selected shift.
+- For overnight shifts, availability is looked up against the date on which that shift started.
+- Operator lookup continues to use the actual production start timestamp and the selected shift; the existing overnight-shift handling is retained.
+- Existing section-specific machine/operator eligibility and shift-based assignment rules are retained.
+
+A101 - Machine Availability Calculation
+- The calculation table displays only Machine, Section, Available Time and Unavailable Time.
+- Available Time = configured scheduled shift time in the selected date/shift scope minus unavailable overlap.
+- Unavailable Time is derived from Supervisor Machine Availability Assignment History; an Unavailable event remains in effect until the next history event or the calculation cutoff.
+- Calculations intersect state intervals with configured shift windows and the selected date range.
+- Overlapping configured shift windows are merged before duration totals are accumulated to avoid double counting.
+- Shift dropdown remains dynamic from active Admin Console shift definitions; All Shifts is the default.
+
+Validation
+- Node JavaScript syntax check passed for src/main/resources/static/app.js.
+- Maven compilation was not run because Maven/Maven Wrapper was not available in this environment.

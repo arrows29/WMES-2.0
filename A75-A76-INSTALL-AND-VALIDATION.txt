@@ -1,0 +1,53 @@
+WMES A75-A76 POLICY FORM AND DELETE FIX
+========================================
+
+Based on the uploaded WMES-2.0-development (10).zip.
+
+A75
+---
+- Removed disabled/non-editable fields from the policy form.
+- Added a separate Policy Rules & Reminders panel for eligibility, payout method,
+  Time Study source, rejected output, in-progress records and per-production calculation.
+- Kept editable fields: policy name, section, effective dates, basic incentive,
+  additional rate, minimum output, damage deduction rate and maximum per-production cap.
+
+A76
+---
+- Fixed policy save payload. The previous frontend referenced removed form IDs
+  (a38Target, a38Base, a38Point, a38Slabs and a38Custom); those null lookups
+  could throw before the request was sent, preventing policy creation.
+- The save request now sends the fixed A72 policy configuration values and only
+  reads fields that actually exist in the simplified form.
+- Added Admin-only DELETE /api/incentives/policies/{id}.
+- Active policies cannot be deleted; deactivate first, then delete. This avoids
+  accidentally removing the currently selected policy. Confirmation is required
+  in the UI.
+- Policy history refreshes after deletion.
+
+Files in this patch are source files only. Do not overwrite the H2 data directory.
+
+INSTALL
+-------
+1. Stop WMES.
+2. Back up the project src folder and data folder.
+3. Extract this ZIP into the project root, preserving the relative paths.
+4. Run:
+     mvn clean package
+     mvn spring-boot:run
+5. Hard refresh the browser (Ctrl+F5).
+6. As Admin, create an inactive policy, confirm it appears in Policy History,
+   activate it, then deactivate it and test deletion on a disposable inactive
+   policy.
+
+VALIDATION
+----------
+- JavaScript syntax check: passed with Node.js.
+- ZIP integrity: verify after packaging.
+- Maven build: NOT run; Maven is not installed in the current build environment.
+- Database integration/live HTTP tests: NOT run.
+
+NOTE
+----
+Deleting a policy removes that policy configuration record. Do not delete a
+policy if your organization requires the policy definition itself to remain
+available for audit. In that case, leave it inactive instead.

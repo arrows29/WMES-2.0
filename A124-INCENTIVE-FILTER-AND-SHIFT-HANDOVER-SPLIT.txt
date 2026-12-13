@@ -1,0 +1,23 @@
+WMES 2.0 — A124
+INCENTIVE FILTER + SHIFT HANDOVER OUTPUT ALLOCATION
+
+Changes:
+1. Incentive report rows are filtered using the production segment's actual configured shift date and shift assignment, not the planning-date token embedded in sfKey.
+2. The incentive response returns all active configured shift names, even if no production rows match one of those shifts.
+3. Completed records with identical start/end timestamps are retained when they contain recorded Falzoni length or Cutting quantity. Such records are visible but are not payable when productive duration/standard is zero.
+4. Production runs crossing configured shift end boundaries are divided into shift segments.
+5. Segment output, standard output, damage and time are apportioned by productive seconds. A 21:30–22:30 run crossing a 22:00 handover allocates 50% to each operator when both intervals have equal productive duration.
+6. The operator at start is credited before the handover; the recorded Operator at Completion is credited after the handover when it differs from the start operator.
+7. Incentive amounts based on a per-run/base payout are apportioned by each segment's output share to avoid paying the full per-run amount twice.
+8. Incentive filter controls recalculate when changed. CSV and Excel exports include segment/operator allocation details.
+9. Completion form helper text explains that the incoming operator must be selected for a run that crosses a shift handover.
+
+Important operational note:
+- The second operator is sourced from ProductionRun.completionOperatorName. When completing a run that crossed a shift handover, select the incoming operator in "Operator at Completion". The application does not infer a handover operator from elapsed time alone.
+- A completed zero-duration record is displayed with its recorded output, but is not payable until it has a valid productive duration and applicable Time Study standard.
+
+Verification:
+- JavaScript syntax check: passed.
+- ZIP integrity: to be checked after packaging.
+- Maven/Spring compilation: not run because Maven and Maven Wrapper are not present in this environment.
+- Live database test: not performed.

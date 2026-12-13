@@ -1,0 +1,9 @@
+A107 – Shift-bounded production and idle reporting
+
+Scope: /api/reports/shift-performance only. Overall production records and the incentives endpoint are unchanged.
+
+Production: each record is intersected with the configured shift window. Runs that start before the shift are clipped to shift start; runs that finish after shift end are clipped to shift end. In-progress runs are capped at the current Asia/Kolkata time and never projected into future minutes. Completed output is apportioned by the productive-time overlap share.
+
+Idle/breakdown: intervals are intersected with each configured shift window regardless of the shift label/date captured when the idle event began. This means an event starting before shift start contributes only from shift start, and an event continuing beyond shift end contributes only until shift end. Open intervals are capped at current time. Overlapping idle intervals are merged before duration totals are calculated.
+
+Date selection refers to shift start date; overnight shift windows extend into the following calendar date. Existing filters and report layout remain in place.

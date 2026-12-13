@@ -1,0 +1,9 @@
+/* A37-A38 shift performance and incentive reports */
+.reports-a37-filters{grid-template-columns:repeat(4,minmax(145px,1fr))}
+.reports-tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.reports-a37-table{min-width:2050px}
+.reports-a37-table th,.reports-a37-table td{white-space:nowrap;vertical-align:middle}
+.reports-a37-table td{padding:9px 10px}
+#rPerformance[hidden],#rIncentives[hidden]{display:none!important}
+@media(max-width:900px){.reports-a37-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.reports-a37-filters{grid-template-columns:1fr}}

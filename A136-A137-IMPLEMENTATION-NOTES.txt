@@ -1,0 +1,11 @@
+A136 — PLAN-DATE-OWNED INVENTORY DELETION
+- Plan deletion identifies inventory created by the deleted plan date or by its production run IDs. Inventory sourceRunKey stores the numeric ProductionRun ID; this is now matched correctly.
+- All originating shortage and excess records are permanently deleted regardless of status.
+- Excess allocation history is persisted for new allocations. When the originating excess stock is deleted, allocations from it are removed and the surviving other-plan shortage is restored by the exact covered quantity, reopening it for allocation.
+- Allocation history for deleted shortage records is also removed.
+- Existing pre-A136 allocations have no allocation ledger in the previous schema; their exact shortage linkage cannot be reconstructed safely and is not guessed. New allocations are tracked going forward.
+
+A137 — ADMIN CONSOLE PANEL SIZING
+- Shift Timings, Machines and Users panels use matching fixed dimensions.
+- Their lists scroll internally while panel headings and entry forms remain visible.
+- Responsive layout stacks panels on narrower screens.

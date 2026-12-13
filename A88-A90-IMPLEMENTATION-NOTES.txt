@@ -1,0 +1,35 @@
+WMES 2.0 – A88 to A90 source update
+Base: WMES-2.0-A84-A87-SOURCE-UPDATE.zip
+
+A88 – Assignment UI sizing and operator selection
+- Enlarged the machine assignment action button.
+- Increased dialog width, form control height, text size and spacing.
+- Operator control is now a type-to-search input backed by a datalist of active section operators; server-side validation still rejects values not in that list.
+- Availability selector has clearer large controls and status styling.
+
+A89 – Conditional remarks and unavailable colour
+- Remarks / Reason is hidden while availability is Available.
+- Selecting Unavailable reveals the reason field and makes it mandatory.
+- Switching back to Available hides the field and clears the reason from the outgoing form.
+- Unavailable machine cards use a red-tinted background and red left accent; status text remains red.
+
+A90 – Supervisor handover / review state
+- Machine assignment list and write endpoint now require ADMIN or SUPERVISOR role. Assignment history and availability calculation endpoints are also supervisor/admin-only. The operator-at endpoint remains available for production form integration.
+- Current assignment/availability values are retained; previous availability is carried forward when no current date/shift row exists, including UNAVAILABLE.
+- Unavailable machines always remain red, regardless of which supervisor logs in.
+- Available machines are marked yellow/pending review if there is no saved event for the selected shift, the latest event was saved by a different supervisor, or the operator remains unassigned.
+- A successful save by the currently logged-in supervisor with an operator assigned marks the machine reviewed/green. Save history retains supervisor identity through existing savedBy field.
+- Saving Available with no operator leaves the machine pending/yellow. Saving Unavailable requires a reason and remains red.
+- The dialog is pre-populated with the current/carry-forward operator and availability; values are never reset to defaults merely because another supervisor logs in.
+
+Database
+- No schema migration was introduced. Existing H2 data files are not included or modified by this source archive.
+- Existing MachineAvailabilityHistory.savedBy is used for supervisor handover attribution.
+
+Validation
+- Node JavaScript syntax check passed.
+- ZIP archive integrity check passed.
+- Maven compilation and live H2 integration tests were not run because Maven is not installed in this build environment. Test this on a copy of the database before production deployment.
+
+Important review note
+- The handover rule is based on the latest machine/date/shift history event's savedBy username compared with the authenticated supervisor. If your business rule requires a distinct shift-handover acknowledgement independent of username, that would need a dedicated review/acknowledgement table or field.

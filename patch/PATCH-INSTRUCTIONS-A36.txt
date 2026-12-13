@@ -1,0 +1,47 @@
+WMES 2.0 — A36 REPORTS & ANALYTICS
+
+SCOPE
+- Unlocks Reports & Analytics navigation.
+- Adds date-range, shift, section, machine and Article filters.
+- Displays saved Falzoni and Cutting production records for the selected filters.
+- Shows record counts, completed/in-progress counts, quantity, length and elapsed run-time totals.
+- Includes CSV export for the filtered report.
+- Reads existing production_runs records. It does not create or alter production data.
+
+INSTALLATION
+1. Stop WMES.
+2. Back up the project and database.
+3. Extract this ZIP to a temporary folder.
+4. Open PowerShell in the WMES project root (the folder containing pom.xml).
+5. Run the script from the WMES project root (the patch folder should be named "patch"):
+
+   powershell -ExecutionPolicy Bypass -File .\patch\APPLY-A36.ps1
+
+6. Build and run:
+
+   mvn clean package
+   mvn spring-boot:run
+
+7. Open http://localhost:8080, sign in, select Reports & Analytics and press Ctrl+F5.
+
+FILES
+- src/main/java/in/wmes/api/ReportsController.java (new controller)
+- reports-a36.js (merged into app.js by script)
+- reports-a36.css (appended to styles.css by script)
+
+FILTER BEHAVIOUR
+- Date range uses the production start date.
+- Shift matches the shift recorded on the production run.
+- Falzoni/Cutting is identified from the production operation; Cutting records are identified by the CUTTING: component prefix.
+- Machine and Article filters are text/selection filters against saved run records.
+- In-progress elapsed time is calculated up to the current time; completed elapsed time uses start/end timestamps.
+
+LIMITATIONS
+- This A36 phase reports on production records currently stored by WMES (Falzoni and Cutting). It does not fabricate Clicker/Atom/Gerber data where WMES has no corresponding production records.
+- Machine idle time, availability history, and Time Study standard-vs-actual comparisons are not yet combined into this report. Those require their respective modules' persisted data and calculation rules to be integrated in a later reporting phase.
+- Plan No. and SL No. are read from tokens in the production key where present; older runs without those tokens may show a blank value or a best-effort plan prefix.
+- The report is not a replacement for the Excel workbook; it is a WMES live-data report.
+
+VALIDATION
+- Run the Maven build on the target Windows machine before using the report in production.
+- Verify a known production date and shift against the Falzoni/Cutting production records.

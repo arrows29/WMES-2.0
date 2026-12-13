@@ -1,0 +1,43 @@
+WMES CORRECTION UPDATE
+Baseline: user-uploaded WMES-2.0-development (9).zip
+
+Implemented in this source update:
+A62
+- Planning-date Falzoni completion percentage now uses only Article/Plan/SL identities that have required SF Parts mapped.
+- Cutting completion percentage now uses only identities that have required Cutting Parts mapped. Falzoni-only plans no longer dilute Cutting completion percentage.
+- API returns applicable-article counts for each section.
+
+A63 / A65
+- Preserves mapped sub-part aggregate status for Falzoni and Cutting Article cards.
+- Adds a visible Not Started / In Progress / Completed legend to both Article selection screens.
+- Existing red / amber / green card classes are retained and strengthened.
+
+A68
+- Retains the existing canonical Article comparison that strips only a leading P<number>_ planning prefix.
+- Original P1/P2 identities remain stored on stock and shortage records.
+- Cutting Part and configured size/side compatibility validations remain enforced.
+- This update does not bypass size/side compatibility.
+
+A74
+- Machine/OEE report now calculates damage for both Falzoni and Cutting separately, using production-linked shortage records.
+- Falzoni damage is compared with metres; Cutting damage is compared with pieces.
+- Damage is apportioned by production segment share in shift-wise reports to avoid repeating the full damage amount across shifts.
+
+A77
+- Operator Incentive Details now returns one row per ProductionRun and includes Production ID, Plan and SL identifiers.
+- Incentive report no longer splits one production record into multiple shift-segment rows; shift is assigned from production start time.
+- Production damage is retrieved using the shortage record's sourceRunKey matching the production SF key.
+- Production ID and damage quantity are included in the incentive UI and Excel export.
+
+A73
+- Overview KPI cards reduced to compact height, padding, typography and spacing.
+
+Validation:
+- Node.js syntax check passed for src/main/resources/static/app.js.
+- ZIP integrity checked after packaging.
+- Maven is not installed in this environment; Java compilation and live H2 integration tests were not performed.
+
+Safety:
+- data/, data-backup/, target/, .git/, and database files are excluded from this source archive.
+- Back up the live project and database before applying.
+- Test on a copied project/database first.

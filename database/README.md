@@ -1,0 +1,1 @@
+The JPA entities create the initial development tables automatically. For a controlled production database, use the MySQL profile and later replace `ddl-auto=update` with versioned migrations (Flyway). Do not import the spreadsheets directly into these tables until the source-to-target mapping, keys, formulas and AppSheet status rules are reconciled.

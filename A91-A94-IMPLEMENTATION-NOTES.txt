@@ -1,0 +1,14 @@
+WMES 2.0 – A91 to A94 implementation notes
+Base: A88-A90 source archive uploaded by user.
+
+A91 – Replaced the browser datalist with a searchable operator combobox. The list is supplied by the API filtered to the selected machine section; backend save validation still checks active OPERATOR role and matching section. Added click selection, keyboard navigation, escape/click-away handling, and an explicit Unassigned option.
+
+A92 – Removed the separate Machine Availability sidebar item and its separate permission-editor module. The Overview entry remains the UI entry point. The assignment page and write/list/history/calculation endpoints remain supervisor/admin protected.
+
+A93 – Pending review is now shift-based: an Available machine is yellow when the current date/shift has no saved assignment or no operator. It is green after a current-shift save with an operator. Unavailable remains red and carried-forward values are retained. Different supervisor login alone does not trigger yellow.
+
+A94 – Calculation reads full machine availability history, including events before From Date. Continuous Unavailable Duration runs from the actual Unavailable timestamp to the next Available event or current Asia/Kolkata time, clipped to the selected date range. The calculation separately reports Scheduled Unavailable Minutes within configured active shift windows for the availability percentage. Overnight shift windows crossing From Date are included.
+
+Database: no new schema/table migration. H2 data files excluded.
+
+Validation: JavaScript syntax and ZIP integrity checks are run during packaging. Maven compilation and live H2 integration testing are not available in this environment; test with a copy of the database before production use.

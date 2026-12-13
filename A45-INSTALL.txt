@@ -1,0 +1,21 @@
+WMES 2.0 — A45 REMOVE REDUNDANT MODULE INTRODUCTIONS
+
+Removes the unwanted introductory descriptions/category labels shown in the
+screenshots for Machine Idle, Currently Running, Machine Availability and Time
+Study. The actual modules and their workflows remain enabled.
+
+Preserved:
+- Machine Idle entry, close, history and downtime functionality.
+- Currently Running machine monitoring.
+- Machine Availability controls and history.
+- Time Study standards, add/edit/delete and calculations.
+- Navigation, permissions, APIs and database records.
+
+INSTALLATION
+1. Stop WMES and back up the project.
+2. Extract this ZIP into the project root (the folder containing pom.xml).
+3. Replace src/main/resources/static/app.js.
+4. Do not replace or modify the database.
+5. Restart WMES and hard-refresh the browser (Ctrl+F5).
+
+Frontend JavaScript-only patch; Maven compilation is not required.

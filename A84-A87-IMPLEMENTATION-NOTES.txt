@@ -1,0 +1,32 @@
+WMES 2.0 – A84 to A87 update
+Base: A81–A83 source release supplied by the user.
+
+A84 – Planning completion stability
+- PlanningController now includes both Falzoni keys (yyyy-MM-dd_...) and Cutting keys (CUT_yyyy-MM-dd_...) in the date-scoped production source.
+- Production runs are de-duplicated by persistent production ID before completion status is derived.
+- Required and completed part sets remain set-based, so duplicate runs for the same required part do not inflate the percentage.
+
+A85 – Operator auto assignment
+- Added GET /api/machine-availability/operator-at to resolve the operator effective at the selected machine, shift and production start time.
+- The endpoint uses timestamped assignment history; it handles overnight shift-start dates and uses legacy current assignment only when no timestamp history exists.
+- Falzoni and Cutting start forms now populate a disabled/read-only operator control after machine/shift/start-time selection and submit the resolved operator.
+
+A86 – Current date and active shift
+- Machine Availability now uses the server's matched active shift and its shift-start date returned by /api/admin/idle-entry-options.
+- Shift detection remains based on Admin Console shift timings, including overnight shifts. If no shift is active, the screen asks the supervisor to select one manually.
+
+A87 – Machine-wise assignment dialog
+- Replaced the wide editable machine table with compact machine rows.
+- Each machine has its own Assign Operator / Availability dialog.
+- Save persists the selected operator, availability and remarks via the existing API, closes only after success, refreshes the row and history.
+
+Database
+- No database files are included. Existing data and data-backup folders must remain outside this source archive.
+- Existing JPA schema update behavior remains unchanged.
+
+Validation performed
+- JavaScript syntax check: passed (node --check).
+- ZIP integrity: to be checked after archive creation.
+- Maven compilation and live H2/database integration tests were not run in this environment (Maven is unavailable).
+
+Before production use, test A84 against real plan/master data, test overnight C shift operator resolution, and verify role-based access to the assignment screen on a copied database.

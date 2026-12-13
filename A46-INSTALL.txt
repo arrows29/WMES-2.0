@@ -1,0 +1,10 @@
+A46 — Targeted removal of redundant page headers and stray workflow text
+
+Changes:
+- Hide the redundant outer section heading for Currently Running, Machine Idle, Machine Availability, and Time Study.
+- Remove the duplicate Currently Running heading inside its toolbar, while retaining section filter and Refresh.
+- Remove orphaned Start operation / Complete operation / Review records markup from the static overview.
+- Do not change sidebar navigation, data, backend, permissions, or other operational controls.
+
+Install: Stop WMES, back up project, extract into project root (where pom.xml is), overwrite only the two files, restart and hard-refresh Ctrl+F5.
+No database changes.

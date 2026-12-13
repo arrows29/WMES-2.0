@@ -1,0 +1,17 @@
+WMES A104-A105 IMPLEMENTATION NOTES
+
+A104 – Time Study rate-unit controls
+- Replaced the single long Display Rate Unit dropdown with two compact dropdowns: unit before slash and unit after slash.
+- Length units: Millimeter (mm), Centimeter (cm), Meter (m).
+- Time units: Second (s), Minute (min).
+- Cutting standards automatically use Pieces (pcs) / Hour (hr), with both controls locked to that valid combination.
+- Existing API contract and stored rate-unit codes are preserved (MM_PER_SECOND, CM_PER_SECOND, M_PER_SECOND, MM_PER_MINUTE, CM_PER_MINUTE, M_PER_MINUTE, PCS_PER_HOUR).
+- Existing saved standards remain editable and preview labels continue to show the combined unit.
+
+A105 – Machine Availability filters and export
+- Live Machine Availability list: search by machine/operator, filter by availability state, reset filters, and export currently visible machines.
+- Machine Availability History: searchable table tools, field filter, saved-date range filter, reset, and export filtered rows.
+- Machine Availability Calculation: field/search filtering and export; existing From Date, To Date, Section, and Shift filters remain the calculation inputs.
+- Exports are Excel-compatible CSV files and contain the currently visible/filtered rows.
+
+Previous A100-A103 source changes are retained. No database schema or API changes were made for A104-A105.

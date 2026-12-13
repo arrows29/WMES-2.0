@@ -1,0 +1,20 @@
+WMES 2.0 – Production API 404 Controller Restore
+
+Purpose
+Restore the missing SfProductionController.java in the project archive currently deployed by the user. The browser Network screenshot shows GET /api/sf/runs returning HTTP 404. The uploaded project archive did not contain this controller source, while the frontend calls /api/sf/runs and /api/sf/runs/start.
+
+Installation
+1. Stop the running application with Ctrl+C.
+2. Back up the existing project folder.
+3. Copy the included src folder into the existing project root, preserving the directory structure and replacing only the matching file if prompted.
+4. Do not replace data, data-backup, application configuration, or other source files.
+5. Run from the project root:
+   mvn clean
+   mvn install -DskipTests
+   mvn spring-boot:run
+6. Hard-refresh Chrome with Ctrl+F5.
+
+The included controller handles /api/sf/runs, /api/sf/runs/{id}, /api/sf/runs/start, and /api/sf/runs/{id}/complete. It is sourced from the XXA–XXF Java compile-fix package, including the checked exception handling added for the Master Data JSON parsing line.
+
+Verification
+ZIP structure and Java source presence checked. Maven compilation and runtime integration were not available in this environment; confirm BUILD SUCCESS locally before testing the UI. This patch does not include or modify database files.

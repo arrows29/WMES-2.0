@@ -1,0 +1,10 @@
+A111 – Current Shift / Machine / Operator Defaults
+
+- Production start date-time defaults to the current local date and time in both Cutting and Falzoni start forms.
+- The active configured shift is identified server-side using Asia/Kolkata time and preselected by default.
+- Overnight shifts are evaluated against their actual shift window, including after-midnight continuation.
+- Machine availability is refreshed for the selected machine-assignment date and selected shift.
+- Assigned operator is retrieved for the selected machine, shift and exact production start timestamp.
+- The shift and production start date-time remain manually editable. Changing either refreshes the machine/operator assignment lookup.
+- Planning Date remains solely production traceability data and is not used as the assignment date.
+- Existing shift-specific assignment rules and availability checks are preserved.

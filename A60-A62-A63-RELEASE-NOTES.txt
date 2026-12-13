@@ -1,0 +1,31 @@
+WMES 2.0 - A60 / A62 / A63 DEVELOPMENT UPDATE
+
+Baseline: user-uploaded WMES-2.0-development (6)(2).zip
+
+Included source changes:
+A60 (partial implementation)
+- Removed the previous 30-minute edit lock from machine availability.
+- Machine availability can be updated repeatedly; every save creates a timestamped MachineAvailabilityHistory event.
+- Availability calculation now uses the sequence of saved status changes and calculates time-weighted AVAILABLE / UNAVAILABLE minutes until the next event or shift end.
+
+A62
+- Planning date cards no longer show planned-row counts.
+- Falzoni and Cutting date cards show separate completion percentages with red / amber / green identification.
+- Current calculation is a provisional run-record-count / planning-row-count ratio capped at 100%. Validate this metric against the factory's definition of a completed planning row before operational use.
+
+A63
+- Planning Article cards now receive aggregate progress colour/status based on matching production records: amber if any matching operation is in progress, green if matching records exist and all are complete, grey otherwise.
+
+IMPORTANT IMPLEMENTATION LIMITATIONS
+- The A60 Operator Assignment workflow (Overview > Assign Operations), persistent operator assignment timeline, and automatic read-only operator population in Production Entry and Machine Idle are NOT implemented in this development bundle.
+- Dashboard shortage/excess article counts are currently shared across the two section panels because the existing shortage/excess schema does not provide a reliable section discriminator. Machine counts are section-filtered.
+- A62 percentage formula is provisional as described above.
+- This is a source development build, not a production-validated release. Maven compilation and live database migration were not run in this environment.
+- The ZIP intentionally excludes data/, data-backup/, target/, and .git/ so that the user's H2 database and generated build output are not overwritten.
+
+Before deployment:
+1. Back up the entire project and H2 database.
+2. Extract this project to a new folder and copy the existing data folder separately only if you intend to test against a copy of the database.
+3. Run: mvn clean package
+4. Test shift boundaries, repeated availability changes, planning completion percentages, and article status colours against known records.
+5. Do not use dashboard figures or availability percentages for payroll / compliance until validated.

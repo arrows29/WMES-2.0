@@ -1,0 +1,39 @@
+WMES 2.0 – CONSOLIDATED MISSING-UPDATE RELEASE
+Baseline: user-uploaded WMES-2.0-development (14).zip
+
+Implemented in this release:
+
+A80 – Planning identity and completion correction
+- Canonicalizes Article identity by removing only a leading P<number>_ prefix before comparing planning Article identities with production Article codes.
+  Example: P2_W70401L-BRN and W70401L-BRN now resolve to the same base Article while P1/P2 Plan identity remains independently checked.
+- Falzoni and Cutting progress are matched within the planning date, Article, Plan No. and SL No.
+- Completed SF Parts / Cutting Parts are intersected with the required Master Data part list, preventing unrelated completed operations from inflating progress.
+- Planning-date completion percentage is now completed required parts divided by total required parts, rather than counting only fully completed Articles. This allows partial progress to be reflected.
+- Cutting Article status becomes IN_PROGRESS when at least one required Cutting Part has started or completed, and COMPLETED only when all required Cutting Parts are completed.
+- Cutting completed-part counts ignore production operations not mapped as required Cutting Parts.
+- Planning date API includes planned Cutting pieces and planned Falzoni metres for supervisor charts.
+
+A70 – Supervisor View graphs
+- Added Supervisor View – Production Analytics to the Overview page.
+- Select date range, section, graph type, X axis and Y axis.
+- Graph types: Bar, Line, Area, Pie and Doughnut.
+- X-axis: Planning/Production Date, Article, Machine, Operator and Shift.
+- Y-axis: Completion %, Actual Production, Planned Production and Planned vs Actual.
+- Falzoni production uses metres; Cutting production uses pieces. No mixed-unit production series.
+- Planned/completion metrics are date-based because the planning-date endpoint supplies plan totals and completion counts. For other X-axis groupings, select Actual Production.
+
+Retained from the uploaded source:
+- Existing A72/A75 simplified incentive policy interface and reminder panel.
+- Existing A76 policy version / admin actions, A74 damage reporting, A77 individual incentive records and other existing modules are retained as found in the uploaded baseline.
+
+Validation:
+- Node.js syntax check passed for app.js.
+- ZIP integrity check passed.
+- Maven compilation and live H2 database testing were not run in this environment.
+- No data/ or target/ folder is included. Existing database must be retained separately.
+
+Installation:
+- Stop the application and back up the full project and data folder.
+- Extract this archive to a separate test folder first.
+- Run mvn clean package, then mvn spring-boot:run.
+- Verify planning date completion, P1/P2 identity isolation, Supervisor View graphs and incentive policy UI before using the release live.

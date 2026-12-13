@@ -1,0 +1,36 @@
+WMES A75 + A76 INCENTIVE POLICY CORRECTION
+========================================
+
+Files in this patch are relative to the WMES project root.
+
+A75:
+- Replaces the legacy eligibility/payout/custom-formula policy form with:
+  Policy Name, Section, Effective From/To, Basic Incentive, Additional Rate,
+  Minimum Output, Damage Deduction Rate, and Maximum Incentive per Production.
+- Moves fixed rules to a non-editable Policy Rules & Reminders panel.
+- Uses the Time Study standard from the Time Study Master.
+
+A76:
+- Corrects the save payload so it only references controls present in the form.
+- Adds Admin-only Delete action for inactive policies.
+- Active policies must be deactivated before deletion.
+- Policy create/revise remains versioned; saved versions are inactive until activated.
+
+A71 calculation wiring:
+- For TIME_STUDY_ADDITIONAL_RATE, compares actual output/minute with
+  standard output/minute, adds basic incentive plus excess-rate amount,
+  applies maximum per production, then deducts linked production damage
+  quantity times the configured damage deduction rate.
+- Damage quantity is read from each individual calculation row's damageQuantity.
+- Section-specific policies are selected only for their configured section or BOTH.
+
+IMPORTANT:
+- This is a source patch, not a full project.
+- Back up the project and H2 data before applying.
+- Extract this ZIP into the WMES project root, preserving folder structure.
+- Hibernate schema update must be enabled for the new nullable columns to be created.
+  Check application.properties for spring.jpa.hibernate.ddl-auto before first run.
+- Maven is not available in the generation environment. Java compilation and live
+  database tests have NOT been run.
+- JavaScript syntax was checked with Node and passed.
+- Test policy creation with a disposable policy first. Delete only inactive policies.

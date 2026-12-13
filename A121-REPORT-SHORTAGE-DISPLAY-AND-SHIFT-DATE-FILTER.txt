@@ -1,0 +1,13 @@
+A121 – REPORT PRESENTATION AND SHIFT-DATE FILTER CORRECTION
+
+1. Removed the separate Shortage Register panel from Shift-wise Production & Machine Performance.
+2. Removed Shortage Entry Timestamp and Shortage Details columns from the report table.
+3. Retained only a simple YES/NO value in the Shortage column. The backend's exact touched-shortage association remains responsible for the flag; primary production is not marked YES merely because it created a shortage.
+4. Falzoni and Cutting shortage details remain available in their respective production sections through the existing View details action. The report does not duplicate those detail views.
+5. Shift performance date filtering now iterates the selected configured shift dates. Each shift window is allowed to cross midnight, so a C shift dated 5 December includes segments starting after midnight on 6 December. Planning Date is not used as the report filter.
+6. Production Entry Date remains displayed as the actual ProductionRun start calendar date, separately from Shift Date.
+
+Validation:
+- JavaScript syntax checked with Node if available.
+- ZIP archive integrity checked.
+- Maven build/database integration not certified unless separately run in an environment with Maven and the user's database.

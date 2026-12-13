@@ -1,0 +1,39 @@
+WMES 2.0 — A35 + A37 PATCH
+
+Included source files:
+- src/main/resources/static/app.js
+- src/main/resources/static/styles.css
+- src/main/java/in/wmes/domain/TimeStudyStandard.java
+- src/main/java/in/wmes/api/TimeStudyController.java
+
+A35 — Time Study rate input
+- Removes Standard Length (mm) and Standard Time (seconds) inputs.
+- Adds one numeric Standard Production Rate field and the selected Display Rate Unit.
+- Supported units: MM_PER_SECOND, CM_PER_SECOND, M_PER_SECOND, MM_PER_MINUTE, CM_PER_MINUTE, M_PER_MINUTE.
+- The entered number is stored as entered_rate_value together with rate_unit.
+- The normalized mm/second value is stored separately for future calculations.
+- Changing the selected unit does not convert or mutate the entered number; it changes the meaning of the entered value, as requested.
+- Legacy non-null standard_length_mm and standard_seconds columns are retained and populated for backward database-schema compatibility. Existing legacy records with no entered_rate_value continue to display from their normalized rate.
+
+A37 — Production table alignment
+- Applies to both Falzoni and Cutting production tables.
+- Keeps table-cell contents and action buttons on one line.
+- Uses a wider minimum table width and horizontal scrolling on narrower viewports instead of wrapping.
+- Vertically centres Article, linked badge, and all other cells.
+
+Installation:
+1. Stop WMES.
+2. Back up the database file and the four source files above.
+3. Extract this ZIP into the WMES project root and overwrite only the four listed files.
+4. Run: mvn clean package
+5. If successful, run: mvn spring-boot:run
+6. Open http://localhost:8080 and press Ctrl+F5.
+
+Database:
+- Hibernate ddl-auto=update is enabled in the supplied project.
+- A nullable entered_rate_value column is added to time_study_standards; existing records are retained.
+- Do not replace the data folder or database file with anything from this patch. No database file is included.
+
+Validation:
+- JavaScript syntax checked with Node.js.
+- Maven/Java compilation and live H2 database migration were not run in the patch-generation environment. Test on a database backup first.

@@ -1,0 +1,22 @@
+WMES 2.0 - A127
+SUPPLEMENTARY FALZONI DAMAGE ASSOCIATION FIX
+
+Change:
+- ReportsController.calculateDamageQuantity now resolves the exact SUPP-{shortageId}
+  token on supplementary Falzoni production runs.
+- The linked shortage's original damaged quantity is converted to metres using
+  the target Falzoni run's Article / Cutting Part / SF Part master length.
+- Cutting damage remains in pieces and continues to be attributed to the exact
+  Cutting production run that created the shortage.
+- Normal, non-supplementary Falzoni runs still receive damage only when their own
+  production run created a shortage. No Article/Plan/SL fallback matching was added.
+- Deleted shortage records remain excluded.
+
+Validation:
+- ZIP integrity checked.
+- Source patch applied to the A126 package.
+- Maven compilation and live database verification were not performed in this environment.
+
+Operational note:
+- This reports the shortage on the exact supplementary Falzoni run carrying its
+  SUPP shortage ID. It does not make the shortage appear on unrelated later runs.

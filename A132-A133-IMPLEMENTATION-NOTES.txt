@@ -1,0 +1,20 @@
+A132 + A133 IMPLEMENTATION NOTES
+
+A132 — Faster Falzoni and Cutting plan loading
+- Optimized the /api/planning/dates request to load the planning rows, production-run snapshot, and ARTICLE_CUT_PARTS master data once per request rather than repeatedly re-querying them for every date and article.
+- Groups planning rows and production runs by planning date before calculating the date cards' completion summaries.
+- Parses the article master-data mappings once and reuses them for Falzoni/Cutting progress and planned-length calculations.
+- The /api/planning/articles request now uses a single production-run snapshot and a single parsed master-data snapshot for the selected date.
+- Preserves the existing date cards, completion percentages, article status logic, plan selection and production workflow.
+
+A133 — Article search in Falzoni and Cutting
+- Added a search field above the article grid in both sections after a planning date is selected.
+- Search filters the currently loaded article cards as the user types; it does not issue another server request.
+- Matches article name, article code, plan number, SL number and grid size.
+- Keeps the selected date/plan scope, card images, existing grid layout, production status colours and click-to-open behaviour.
+- Displays the visible/total article count and a no-matching-articles message.
+
+Validation performed
+- Node.js syntax check passed for src/main/resources/static/app.js.
+- ZIP archive integrity checked after packaging.
+- Java/Maven compilation and live browser/database performance testing were not run in this environment; no measured load-time improvement is claimed.

@@ -1,0 +1,9 @@
+A112 – Current Date/Time and Shift Auto-Selection Correction
+
+- Cutting, normal Falzoni, and supplementary Falzoni production forms now initialize Production Start Date & Time from the server's Asia/Kolkata timestamp returned by Admin Console options.
+- Shift options preselect only the configured shift whose active window contains the current factory time.
+- If no configured shift covers the current time, the form shows an explicit placeholder instead of silently selecting the first configured shift (which previously could incorrectly show A Shift).
+- Users can still manually select another configured shift and change the production start date/time.
+- Admin Console shift metadata now returns the actual shift-window start date/time, including the prior calendar date for an overnight shift continuing after midnight.
+- Machine availability and operator lookup continue to use the selected shift and actual production start timestamp; Plan Date remains for production traceability only.
+- No shift definitions or assignment history are changed by this update.

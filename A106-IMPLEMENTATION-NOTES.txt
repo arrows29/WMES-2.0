@@ -1,0 +1,16 @@
+A106 – Cutting Time Study Rate Unit Correction
+
+Requirement:
+- For Cutting Part Time Study standards, lock the numerator unit to Pieces (pcs).
+- Keep the denominator/time unit selectable as Second (s), Minute (min), or Hour (hr).
+- Save and display the corresponding units as pcs/s, pcs/min, or pcs/hr.
+
+Implementation:
+- Updated the Time Study form so the Pieces numerator is fixed for Cutting, while the time-unit dropdown remains enabled.
+- Added PCS_PER_SECOND and PCS_PER_MINUTE normalized rate factors; retained PCS_PER_HOUR for compatibility with existing standards.
+- Updated server-side validation to accept only Pieces per Second/Minute/Hour for Cutting and length-based units for Falzoni.
+- Updated incentive/report standard-output validation so all supported pieces-per-time units are accepted. Rates normalize to pieces per second before output calculation.
+- Existing PCS_PER_HOUR records remain valid and are not migrated.
+- Updated static asset cache version to A106.
+
+Validation performed: JavaScript syntax check and ZIP integrity check. Maven build not run (Maven/wrapper unavailable in this environment).

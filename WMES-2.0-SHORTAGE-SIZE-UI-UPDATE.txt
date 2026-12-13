@@ -1,0 +1,17 @@
+WMES 2.0 – Shortage-specific supplementary production UI update
+
+Updated files:
+- src/main/resources/static/app.js
+- src/main/resources/static/styles.css
+- src/main/resources/static/index.html
+- src/main/java/in/wmes/api/SfProductionController.java
+
+Changes:
+1. Supplementary Falzoni start uses only the open shortage size/side and computes required metres from the configured per-piece length for that Cutting Part and size/side.
+2. Supplementary Cutting start and completion show only the shortage size/side and remaining shortage pieces, not all planned sizes.
+3. Supplementary Cutting completion is excluded from the original full-plan shortage/excess comparison, preventing false shortages for every other size.
+4. Falzoni cards update immediately to IN PROGRESS after start and COMPLETED (green) after completion; shortage markers on completed supplementary cards turn green.
+5. Production details hide internal record ID, production key and shared session ID; show Article Code with Sl.No, Planning Date and Planning Number where planning data is available.
+6. Static asset query versions are bumped to avoid stale browser cache.
+
+Safety: This is a source-only patch. It contains no database or backup files. JavaScript syntax was checked with node --check and ZIP integrity was checked. Maven compilation was not run in this environment.

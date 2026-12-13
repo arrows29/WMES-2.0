@@ -1,0 +1,21 @@
+A122 — PRODUCTION DATE / SHIFT FILTER CORRECTION
+
+Base: A121 consolidated source.
+
+Changes:
+1. Cutting and Falzoni recent-production filters now use ProductionRun.startAt calendar date and the configured shift date derived from the run's actual start timestamp and active Admin Console shift definitions. Planning date remains visible in the table but is no longer used as the filter key.
+2. Overnight shift rows can be found using either the calendar production-entry date or the assigned shift date. For example, a C-shift run starting at 01:18 on 06-Dec-2026 can be found under 05-Dec-2026 (shift date) and 06-Dec-2026 (production-entry date), with C SHIFT selected.
+3. Shift dropdown choices are populated from all active configured shifts returned by the Admin Console idle-entry options endpoint, then supplemented with shift names present in the loaded records. A SHIFT is not hidden merely because no currently loaded record uses it.
+4. Cutting/Falzoni Excel export uses actual production date and calculated shift date instead of the planning-date token in sfKey.
+5. Reports & Analytics shift-performance endpoint in the A121 base already iterates configured shift windows and intersects runs with the selected shift-date window; that implementation is retained.
+
+Validation performed:
+- Node.js syntax check on src/main/resources/static/app.js.
+- Source inspection confirms production export no longer filters by planningDate.
+- ZIP integrity check after packaging.
+
+Not verified:
+- Maven/Spring Boot compilation (Maven and Maven wrapper are not available in this environment).
+- Runtime/API/database testing against the user's production database.
+
+Important: Only active shifts appear in the dropdown. Ensure A SHIFT is marked Active in Admin Console.

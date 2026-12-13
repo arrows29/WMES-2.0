@@ -1,0 +1,17 @@
+/* A36 — Reports & Analytics */
+.reports-filter-panel{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:13px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px;margin:16px 0}
+.reports-filter-panel label{display:flex;flex-direction:column;gap:7px;font-size:10px;font-weight:800;color:#566276;min-width:0}
+.reports-filter-panel input,.reports-filter-panel select{width:100%;min-width:0;padding:10px 11px;border:1px solid #dce2eb;border-radius:7px;background:#fff;color:#263247;font:11px Inter,Segoe UI,Arial,sans-serif}
+.reports-filter-actions{grid-column:1/-1;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.reports-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:15px 0}
+.reports-kpis article{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px 15px;min-width:0}
+.reports-kpis small{display:block;color:#778397;font-size:9px;font-weight:800;letter-spacing:.5px}
+.reports-kpis strong{display:block;font-size:22px;margin-top:8px;overflow-wrap:anywhere}
+.reports-table-scroll{max-height:620px;overflow:auto}
+.reports-table{min-width:1450px}
+.reports-table th,.reports-table td{vertical-align:middle;padding:11px 10px}
+.reports-table td{white-space:nowrap}
+.reports-table td:nth-child(2){min-width:150px}
+.reports-footnote{margin:10px 2px;color:#8490a2;font-size:10px;line-height:1.5}
+@media(max-width:850px){.reports-filter-panel{grid-template-columns:repeat(2,minmax(0,1fr))}.reports-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.reports-filter-panel{grid-template-columns:1fr}.reports-kpis{grid-template-columns:1fr 1fr}.reports-filter-actions>*{flex:1}}

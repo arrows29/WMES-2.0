@@ -1,0 +1,21 @@
+WMES 2.0 - A120
+
+Corrections based on the A119 user verification screenshot and reported behavior:
+
+1. Shift-wise report date filter
+   - The From/To date range is now applied to the configured shift start date (Shift Date).
+   - An overnight C-shift segment that starts after midnight on the next calendar date remains included when the selected Shift Date is the previous date.
+   - Production Entry Date remains displayed separately as the actual ProductionRun.startAt calendar date.
+
+2. Shortage list visibility
+   - The report now returns linked shortage details and persisted entry timestamps for the originating production row as well as the exact supplementary run.
+   - The YES/NO shortage indicator remains governed by the exact SUPP-{shortageId} supplementary production association. The primary production row can therefore show the linked shortage record while retaining NO.
+
+3. Machine/operator assignment refresh
+   - Fixed bindAssignedOperator() leaving the operator selector permanently disabled after its lookup completed.
+   - The operator selector is re-enabled after the assignment lookup resolves or fails, allowing the selected assignment to be reflected and the form to proceed.
+
+Validation notes:
+   - Source-level patch applied to ReportsController.java and app.js.
+   - JavaScript syntax and ZIP integrity are checked during packaging.
+   - Maven build is not claimed unless Maven is available in the execution environment.

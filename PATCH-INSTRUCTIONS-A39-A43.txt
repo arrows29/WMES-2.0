@@ -1,0 +1,28 @@
+WMES 2.0 — Combined A39 to A43 Patch
+====================================
+
+Included:
+A39 — Admin Console shift and machine lists use bounded-height independent scrolling.
+A40 — User creation fields use a responsive aligned grid; section selector and Add User no longer overlap.
+A41 — Removes the Falzoni workflow panel from the overview and removes the generic "Module foundation" page description.
+A42 — Adds per-user permission editor in Admin Console, persists permissions_json on app_users, exposes permission data through /api/me, and adds API permission checks for mapped operational modules.
+A43 — Reorganises navigation into Shop Floor, Controls, Reports and Administration. Inventory and Shortage Management are under Shop Floor. Master Data, Time Study and Incentive permissions are separately configurable.
+
+Apply:
+1. Stop WMES 2.0.
+2. Back up the complete project folder, especially data/wmes2.mv.db.
+3. Extract this ZIP into the project root (the folder containing pom.xml), preserving the src/main/... paths and allowing file replacement.
+4. Do NOT replace or delete the data/ folder or database.
+5. Run:
+   mvn clean package
+   mvn spring-boot:run
+6. Hard refresh the browser (Ctrl+F5).
+
+Important:
+- Existing users with no saved permission configuration retain legacy access behaviour.
+- ADMIN role retains full access. User/role management endpoints remain restricted to ADMIN. Admin Console shift/machine configuration can be delegated with admin.view/admin.configure; the user-management panel remains ADMIN-only.
+- Once an administrator saves a non-empty permission configuration for a non-admin user, mapped API modules enforce the selected actions server-side as well as hiding pages in navigation.
+- Permissions use page keys: planning, sf, cutting, running, idle, inventory, shortages, machines, time, incentives, reports, master, admin, users.
+- For API methods, GET maps to view, POST to add, PUT/PATCH to edit, DELETE to delete. Incentive activation/deactivation maps to activate; reports export routes map to export; completion/close/link/allocation/resolve operations map to edit.
+- The patch does not include or modify any database file. Hibernate will add the permissions_json column to app_users on startup through the existing schema update configuration.
+- This environment does not have Maven installed, so a Maven build was not run. The app.js syntax was checked with Node.js. Please run the Maven commands above and share the full error output if compilation fails.

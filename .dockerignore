@@ -1,0 +1,11 @@
+target/
+data/
+data-backup/
+.git/
+*.log
+*.backup
+*.a*-backup
+app.js.tmp
+.env
+.idea/
+.vscode/

@@ -1,0 +1,20 @@
+WMES 2.0 – FULL RELEASE A56
+
+This is a consolidated full project release based on the latest project source supplied by the user, with A56 incentive calculation changes integrated.
+
+IMPORTANT
+- Back up your existing project and especially the ./data H2 database before replacing project files.
+- Do NOT overwrite or delete your existing ./data folder if you want to retain production records and settings.
+- This ZIP contains the complete source project. It does not include your live database contents.
+
+A56 highlights
+- Adds Percentage of Base (%) policy configuration.
+- Applies policy-specific percentage-of-base incentive calculation.
+- Implements eligibility and payout calculation handling for the supported A38 incentive criteria and payout methods.
+- Validates incompatible output units and missing calculation inputs, and provides ineligible reasons rather than silently paying a base amount.
+
+Build/run from the project folder:
+  mvn clean package
+  mvn spring-boot:run
+
+Validation note: ZIP integrity and JavaScript syntax were checked. Maven compilation and live database testing were not performed in this environment.

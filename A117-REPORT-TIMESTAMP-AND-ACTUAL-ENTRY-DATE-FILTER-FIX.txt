@@ -1,0 +1,11 @@
+A117 – Reports & Analytics timestamp and date-filter correction
+
+1. Shortage timestamp/details are sourced from ShortageRecord.createdAt and remain visible on the exact supplementary production row identified by _SUPP-{shortageId}. The existence of that exact supplementary run is the evidence that the shortage part was touched; a later status transition is not required to display its timestamp. Primary production rows remain NO.
+
+2. Shift-wise Production & Machine Performance From/To filters now use ProductionRun.startAt (actual production entry date), not the planning date embedded in sfKey.
+
+3. Idle/Breakdown report rows are filtered by MachineIdle.startAt (actual idle/breakdown entry date), not plan date or the shift label. Shift-window clipping remains in place for duration calculation.
+
+4. Operator Incentive Report date range uses ProductionRun.startAt date; shift name continues to come from configured shift timing.
+
+Planning Date remains available for traceability and is not changed. No production, shortage, or idle records are rewritten.

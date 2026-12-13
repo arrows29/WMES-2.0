@@ -1,0 +1,44 @@
+WMES 2.0 — A37 & A38 REPORTS / OEE / INCENTIVE PERFORMANCE
+
+PREREQUISITES
+- Apply on top of the WMES version that already has A31-A35 Time Study, Machine Idle, Machine Availability and Admin Console shift definitions.
+- This patch restores the A36 Reports & Analytics route/screen if a later app.js patch overwrote it.
+- No database files are included or replaced.
+
+A37 IMPLEMENTATION
+- Reads active shift definitions from Admin Console; no hard-coded shift timings.
+- Splits production runs across intersecting shift windows, including overnight shifts.
+- Uses Falzoni output in metres and Cutting output in pieces.
+- Uses Machine Idle entries to subtract downtime from productive time.
+- Uses Machine Availability entries for the selected date/shift to report availability status and availability percentage.
+- Uses A35 Time Study rate to estimate in-progress Falzoni length to the shift end.
+- Uses linked Cutting shortage quantities as damage/rejection quantity, assigned to the shift in which the run completes.
+- Shows OEE only where availability, performance and quality components can all be supported by the stored data. Missing components show N/A, not a fabricated OEE.
+- Completed run output is apportioned between shifts by productive-time share. This is an allocation estimate, not a true time-stamped counter. If exact per-shift actual quantities/lengths are required, WMES must capture cumulative output at shift handover.
+
+A38 IMPLEMENTATION
+- Adds operator incentive performance report based on Falzoni production.
+- Splits run time and length across Admin Console shifts.
+- Compares actual length with A35 standard length for the productive time.
+- Displays efficiency/incentive-basis percentage = actual length / standard length * 100.
+- In-progress records show estimated standard length but no actual efficiency percentage until completion.
+- This produces a performance percentage only. A monetary incentive cannot be calculated until a base amount or incentive slab is configured.
+
+INSTALLATION
+1. Stop WMES.
+2. Back up the database and project folder.
+3. Extract this ZIP to a temporary folder.
+4. Open PowerShell in the WMES project root (folder containing pom.xml).
+5. Run:
+   powershell -ExecutionPolicy Bypass -File .\patch\APPLY-A37-A38.ps1
+   (The ZIP has APPLY-A37-A38.ps1 at its root; if extracted directly, run .\APPLY-A37-A38.ps1.)
+6. Build:
+   mvn clean package
+7. Run:
+   mvn spring-boot:run
+8. Open http://localhost:8080 and press Ctrl+F5.
+
+VALIDATION
+- JavaScript syntax is checked with Node if available.
+- Maven compilation and live database testing must be run on the target Windows machine.
+- Test a completed run crossing two shifts, an in-progress Falzoni run, an idle/breakdown overlap, an unavailable machine, and a Cutting shortage before relying on OEE or incentive percentages.

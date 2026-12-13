@@ -1,0 +1,27 @@
+A116 – Falzoni Shortage Timestamp / Report Association Fix
+
+Issue:
+Supplementary shortage work recorded in Falzoni was not consistently receiving its
+shortage timestamp/details in Shift-wise Production & Machine Performance. The report
+could show the originating Cutting row while missing the supplementary Falzoni machine row.
+
+Correction:
+ReportsController.linkedShortageRecordsForRun now resolves the exact _SUPP-{shortageId}
+association for BOTH Falzoni and Cutting production rows before attempting the primary
+production Article/Plan/SL relationship. The exact supplementary shortage record is then
+used by the existing touched-status filter and report timestamp/details mapping.
+
+Expected result:
+- Primary production row remains NO unless it is itself the supplementary shortage run.
+- Supplementary Falzoni row carries the matching shortage status and entry timestamp.
+- Supplementary Cutting row continues to carry the matching shortage status and timestamp.
+- Timestamp/details remain attached to the machine/operator production segment that actually
+  processed the shortage.
+- Deleted shortage records are not surfaced by the direct supplementary lookup.
+
+Scope:
+Shift-wise Production & Machine Performance shortage association only. No production,
+shortage workflow, inventory, or shift-boundary calculations changed.
+
+Build validation:
+Maven is not installed in the build environment; compilation could not be run.

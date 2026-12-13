@@ -1,0 +1,18 @@
+WMES 2.0 — A47 NAVIGATION MENU CLEANUP
+
+Changes:
+- Removed the Shortage Management item from the sidebar.
+- Removed the User Management item from the sidebar.
+- Kept all other navigation groups, labels, order, and page identifiers unchanged.
+- This is a navigation-only change. It does not delete either module, its backend APIs,
+  permissions, users, shortage records, or database tables.
+
+Installation:
+1. Stop WMES.
+2. Back up the project folder.
+3. Extract this ZIP into the project root (the folder containing pom.xml).
+4. Replace src/main/resources/static/index.html.
+5. Do not replace or modify the data folder/database.
+6. Restart WMES and hard-refresh the browser (Ctrl+F5).
+
+No Maven build or database migration is required for this HTML-only patch.

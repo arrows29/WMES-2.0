@@ -1,0 +1,18 @@
+A101 – MACHINE AVAILABILITY CALCULATION CORRECTION
+
+UI
+- Machine Availability Calculation now displays only Machine, Section, Available Time and Unavailable Time.
+- Durations are displayed as hours and minutes instead of exposing internal minute columns.
+- Removed Recorded Shifts, Scheduled Minutes, Available Minutes, Unavailable Duration, Scheduled Unavailable, Unavailable Since and Availability % from this table.
+
+Calculation
+- Supervisor Machine Availability Assignment History remains the source of truth.
+- Unavailable Time is the overlap of UNAVAILABLE assignment intervals with configured shift windows inside the selected date range and selected shift.
+- Available Time is scheduled shift time less Unavailable Time.
+- Unavailable intervals continue across dates/shifts until the next saved availability event, or current factory time for an open interval.
+- Configured shift windows are merged before calculation so overlapping windows do not double-count scheduled or unavailable time.
+- Existing date range, section and shift filters are retained.
+
+Validation
+- JavaScript syntax checked with Node.js (`node --check`).
+- Maven build was not run because Maven and a Maven wrapper are not available in this environment.

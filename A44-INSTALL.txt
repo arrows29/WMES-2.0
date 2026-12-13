@@ -1,0 +1,24 @@
+WMES 2.0 — A44 NAVIGATION RESTORATION PATCH
+
+Purpose:
+- Restore the original sidebar menu grouping, order, labels and page placement
+  from the supplied WMES-2.0-development (4)(1).zip baseline.
+- The ONLY menu placement change retained from A43 is moving Inventory & Excess
+  Stock and Shortage Management into the SHOP FLOOR group.
+- Machine Availability remains in SHOP FLOOR.
+- Time Study, Incentives, Reports & Analytics and User Management remain under
+  CONTROL & REPORTS.
+- Master Data, Admin Console and Planning Upload remain under ADMINISTRATION.
+- Overview, PRODUCTION, all existing page identifiers and page functionality
+  are preserved.
+
+Installation:
+1. Stop WMES.
+2. Back up the project folder.
+3. Extract this ZIP into the project root (the folder containing pom.xml).
+4. Replace the existing src/main/resources/static/index.html.
+5. Do not replace or modify the database.
+6. Restart WMES and hard-refresh the browser (Ctrl+F5).
+
+This patch changes only the sidebar markup and stylesheet cache-busting version.
+It does not change roles, permissions, backend APIs, page logic, or database data.

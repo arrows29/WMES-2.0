@@ -1,0 +1,25 @@
+WMES 2.0 - A72 / A73 / A74 SOURCE UPDATE
+
+A72 - Simplified Incentive Policy
+- Incentive policy form now exposes Policy Name, Section, Effective From/To, Time Study standard (read-only source label), basic incentive, additional incentive per rate unit above standard, maximum incentive per production, minimum output, and damage deduction per metre/piece.
+- Eligibility is fixed to Achieving Time Study Standard; payout is fixed to Time Study Standard + Additional Rate Incentive.
+- Rejected output and in-progress records are excluded; calculation remains per individual production record.
+- Damage is sourced from ShortageRecord rows linked by sourceRunKey to the production run key. Deleted shortage records are excluded.
+- Gross incentive is capped per production record before the production-linked damage deduction. Net incentive cannot be negative.
+- Existing policy rows remain readable; new nullable columns are added by Hibernate ddl-auto=update.
+
+A73 - Overview KPI compactness
+- Reduced card height, padding, typography and section gaps without changing KPI values or API calculations.
+
+A74 - Separate Falzoni and Cutting damage
+- Machine/OEE report now displays independent Falzoni and Cutting damage percentages.
+- Falzoni denominator is produced length in metres; Cutting denominator is produced quantity in pieces.
+- Damage quantity is sourced from production-linked shortage records; deleted shortage records are ignored.
+- Damage graph metric now supports both sections using their respective units.
+
+Safety / validation
+- Database folders and database files are intentionally excluded from this source archive. Keep your existing data folder unchanged.
+- JavaScript syntax check passed with Node.js.
+- ZIP integrity is verified after packaging.
+- Maven is not installed in the build environment and no Maven wrapper exists in the project; Java compilation and live database integration tests were not run. Run `mvn clean package` in your Windows development environment before replacing your current project.
+- Back up the project and H2 data folder before testing. First test in a separate copy of the project.

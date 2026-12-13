@@ -1,0 +1,85 @@
+WMES 2.0 – A38 INCENTIVE POLICY & CALCULATION PATCH
+=====================================================
+
+This patch is based on the latest uploaded WMES-2.0-development project.
+It adds the dedicated Incentives page and Admin-controlled incentive policy engine.
+
+FILES INCLUDED
+--------------
+src/main/resources/static/app.js
+src/main/resources/static/styles.css
+src/main/java/in/wmes/api/IncentivePolicyController.java
+src/main/java/in/wmes/domain/IncentivePolicy.java
+src/main/java/in/wmes/repo/IncentivePolicyRepository.java
+
+No database file, existing production data, A36 report controller, A37 report controller,
+or A35 Time Study master records are included or replaced.
+
+BACKUP FIRST
+------------
+1. Stop WMES.
+2. From the project root, run:
+
+   Copy-Item ".\src\main\resources\static\app.js" ".\src\main\resources\static\app.js.a38-backup"
+   Copy-Item ".\src\main\resources\static\styles.css" ".\src\main\resources\static\styles.css.a38-backup"
+   Copy-Item ".\data\wmes2.mv.db" ".\data\wmes2.mv.db.a38-backup"
+
+3. Extract this ZIP into the WMES project root and allow the three source files to be
+   added/replaced at their exact paths.
+
+DATABASE
+--------
+The application uses spring.jpa.hibernate.ddl-auto=update. On startup Hibernate should
+create the new incentive_policies table. Existing data tables are not dropped or replaced.
+Keep the database backup until the new page and policy creation have been tested.
+
+BUILD / RUN
+-----------
+mvn clean package
+mvn spring-boot:run
+
+Open http://localhost:8080 and press Ctrl+F5.
+Open Incentives from the navigation.
+
+ADMIN WORKFLOW
+--------------
+1. Open Incentives as an Admin.
+2. Create a policy name, select Eligibility Criteria and Payout Method.
+3. Enter effective dates and relevant payout values.
+4. Save the policy. New policies are saved inactive.
+5. Use Activate in Policy History to activate the policy.
+6. Calculate incentives for a date range. Admin may select a policy to preview;
+   otherwise the policy effective on each production date is used.
+
+NON-ADMIN WORKFLOW
+------------------
+Non-admin users cannot create, revise, activate, deactivate, or select policy criteria
+or payout methods. They can calculate using the effective Admin-approved policy and
+export the permitted incentive report.
+
+CALCULATION NOTES
+-----------------
+- In-progress/estimated production is visible but not payable.
+- Falzoni incentive calculations use metres and A35 Time Study rates.
+- Per-piece payout is included as an option but is not payable from this Falzoni-only
+  incentive data source until a Cutting piece-standard incentive report is implemented.
+- Group payouts (per shift/operator/article/SF part/team) are aggregated to avoid
+  multiplying a group fixed amount for every production row.
+- Team/shared payout is divided evenly among distinct operators in the applicable
+  shift/article/SF-part group.
+- Custom formula selection uses the provided safe formula templates; arbitrary
+  executable code is not accepted.
+- Policy versions and effective dates are retained. A calculation response includes
+  the policy ID/name applied to each row. This patch does not create an immutable
+  payroll approval snapshot; approve and export the calculated report for payroll
+  records.
+
+EXPORT
+------
+The Incentives page provides CSV, Excel (.xlsx), and Print / Save PDF.
+
+VALIDATION
+----------
+JavaScript syntax check passed.
+Maven compilation and live database testing were not available in the build environment.
+Run mvn clean package on your Windows machine and test first with a database backup.

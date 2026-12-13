@@ -1,0 +1,31 @@
+WMES 2.0 — A28 + A29 SOURCE PATCH
+
+A28 — Eligible Excess Stock selector
+- Replaces the cramped native dropdown presentation with a full-width, clearly labelled selector inside a dedicated panel.
+- After selection, displays source Article, Cutting Part, Stock Size, Available Quantity, and conversion ratio in a readable summary.
+- Preserves the existing stock ID, quantity input, preview calculation, and allocation API workflow.
+
+A29 — Falzoni and Cutting production tables
+- Applies the same clean table structure and visual language as the inventory tables: light header, subtle horizontal row separators, white rows, consistent padding, and vertical centering.
+- Keeps Article values on one line and keeps linked indicators/expand controls aligned with the Article.
+- Uses a wide table with horizontal scrolling when required so all columns and data remain visible.
+- Aligns action buttons within the same row.
+
+FILES INCLUDED
+- src/main/resources/static/app.js
+- src/main/resources/static/styles.css
+
+INSTALLATION
+1. Stop WMES.
+2. Back up the two files listed above.
+3. Extract this ZIP into the WMES project root and overwrite only these two files.
+4. Do not replace or modify the database, data folder, master data, or planning uploads.
+5. Run: mvn clean package
+6. If successful, run: mvn spring-boot:run
+7. Open http://localhost:8080 and press Ctrl+F5.
+
+BASELINE / COMPATIBILITY
+The JavaScript file is based on the A30 app.js source and the stylesheet is based on the A30 project stylesheet, which already contains the prior A20-A27 and A30 changes. This patch is intended to be applied after A30 (or to a project already containing A30). It does not include A30 backend/domain changes.
+
+VALIDATION
+JavaScript syntax check is performed with Node.js if available. No Maven build or live browser test is claimed. Test stock selection/allocation and both production tables on a backed-up copy before production use.

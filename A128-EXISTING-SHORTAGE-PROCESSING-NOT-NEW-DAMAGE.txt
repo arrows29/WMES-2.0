@@ -1,0 +1,28 @@
+WMES 2.0 - A128
+EXISTING SHORTAGE PROCESSING MUST NOT BE COUNTED AS NEW DAMAGE
+
+Change:
+- ReportsController.calculateDamageQuantity now counts only ShortageRecord rows whose
+  sourceRunKey equals the exact ProductionRun ID being reported.
+- A supplementary run's SUPP-{shortageId} token is treated only as the relationship
+  to the pre-existing shortage being processed. It no longer causes that old shortage
+  to be reported as damage created by the supplementary run.
+- A genuinely new shortage created during the supplementary Falzoni run is still
+  counted because its sourceRunKey points to that Falzoni ProductionRun.
+- Cutting remains in PCS; Falzoni converts only newly created shortage quantities
+  using the matching ARTICLE_CUT_PARTS size/side length.
+- The existing supplementary association used for identifying the shortage operation
+  and displaying its shortage relationship is retained; this change specifically
+  prevents the old shortage quantity from being repeated as new damage.
+
+Expected:
+1. Existing shortage being processed by supplementary Falzoni: shortage association
+   may remain visible, but damage is 0 m unless a new shortage is created by this run.
+2. New shortage created during that Falzoni run: damage shows only that new quantity
+   converted to metres.
+3. Subsequent production runs do not inherit the previous shortage damage.
+
+Validation:
+- Source-level patch applied to ReportsController.java.
+- ZIP integrity and JavaScript syntax checks are run separately.
+- Maven compilation/live database validation are not claimed unless performed.

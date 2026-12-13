@@ -1,0 +1,7 @@
+A115 — Production-row shortage attribution and history table cleanup
+
+1. Shortage YES/NO is now entry-specific. A row is YES only when its sfKey carries the exact _SUPP-{shortageId} token and the shortage has progressed beyond PENDING/DELETED. The primary production row that originally generated the shortage remains NO.
+2. The same exact supplementary-run rule applies to Cutting and Falzoni production history and to Shift-wise Reports & Analytics.
+3. Removed the Shortage Entry Timestamp column from the In-progress / recent Cutting production and In-progress / recent Falzoni production tables.
+4. Shortage entry timestamps and detailed shortage history remain available in Reports & Analytics, as previously requested.
+5. No shortage workflow, production record, inventory, or resolution state is modified.

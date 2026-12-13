@@ -1,0 +1,45 @@
+WMES 2.0 — A31 to A35 combined source patch
+
+BASELINE / ORDER
+This patch is prepared on top of the A30 Inventory & Shortage patch and the A30 Machine Availability History patch, and retains the A28-A29 UI source updates. Apply it to the project after those patches. It replaces only the source files listed below; it does not contain or replace the database, planning uploads, or master data.
+
+ISSUES INCLUDED
+A31 — Available Excess Inventory delete: soft-deletes an unallocated stock record (status DELETED and available quantity 0) rather than physically removing its source-run suppression marker. This prevents the completed-cutting sync from recreating the deleted inventory record. Existing safeguards still reject allocated/partially used stock. Deleted rows are excluded from excess history.
+
+A32 — Falzoni and Cutting production tables: Article cells are kept on one line and vertically centred in the row, with linked badges and J-number retained. Horizontal scrolling is available where needed.
+
+A33 — Machine Availability history and calculation: every save remains a separate history event; the calculation endpoint groups the latest saved status per machine/date/shift, looks up the configured shift duration, and reports scheduled, available, unavailable minutes and availability %. Calculation includes only shifts with a saved availability event. Deleting a history event removes it from the calculation source.
+
+A34 — Machine Availability edit window: additions/edits are permitted only up to 30 minutes after the configured shift start. The rule is enforced server-side in Asia/Kolkata time and the UI disables controls after the cutoff. For overnight shifts, the selected availability date is treated as the shift start date (e.g. 22:00 to 06:00, cutoff 22:30 on that date).
+
+A35 — Time Study: unlocks the Time Study page with Article/SF Part/Cutting Part master options, standard length (mm), standard time (seconds), selectable rate units (mm/s, cm/s, m/s, mm/min, cm/min, m/min), automatic unit conversion, CRUD for administrators, and active standard listing. Rate is normalized internally as mm/second.
+
+FILES TO REPLACE / ADD
+- src/main/resources/static/app.js
+- src/main/resources/static/styles.css
+- src/main/java/in/wmes/api/ShortageExcessController.java
+- src/main/java/in/wmes/domain/ExcessStock.java
+- src/main/java/in/wmes/api/MachineAvailabilityController.java
+- src/main/java/in/wmes/repo/MachineAvailabilityHistoryRepository.java
+- src/main/java/in/wmes/repo/ShiftDefinitionRepository.java
+- src/main/java/in/wmes/domain/TimeStudyStandard.java (new)
+- src/main/java/in/wmes/repo/TimeStudyStandardRepository.java (new)
+- src/main/java/in/wmes/api/TimeStudyController.java (new)
+
+INSTALLATION
+1. Stop WMES.
+2. Back up the database file (data/wmes2.mv.db) and all ten source files above. For the three new Time Study Java files, no backup is needed if they do not exist.
+3. Extract this ZIP into the project root and overwrite the matching source files.
+4. Do not replace/delete data/, data-backup/, planning files, or master data.
+5. Run: mvn clean package
+6. If the build succeeds, run: mvn spring-boot:run
+7. Hard-refresh the browser with Ctrl+F5.
+
+DATABASE
+The project uses spring.jpa.hibernate.ddl-auto=update. Hibernate should create the time_study_standards table. Existing machine availability history is retained. Back up the database before first startup.
+
+VALIDATION / LIMITATIONS
+Node.js syntax check passed for app.js. Static source checks passed. Maven is not installed in the preparation environment, so Java compilation, Hibernate schema update, API integration, and live browser/database tests were not run. Test first on a copy of the database.
+
+A33 CALCULATION DEFINITION
+Availability % = total configured shift minutes marked AVAILABLE / total configured shift minutes with a saved availability record x 100. This is a shift-status calculation, not a minute-by-minute sensor/OEE calculation. Only latest saved state for each machine/date/shift is used; previous saves remain in History for audit.

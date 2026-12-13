@@ -1,0 +1,10 @@
+WMES 2.0 - UPDATE A102
+
+Interface cleanup based on the supplied screenshots.
+
+1. Removed the global duplicate Refresh button from the shared page heading. Individual modules retain their own relevant refresh controls.
+2. Machine Availability no longer displays the redundant global page label above its own Machine Availability heading. The application header title remains.
+3. Time Study and Admin Console now show only their module-level refresh controls, eliminating the duplicate shared refresh button.
+4. Updated the app.js cache version to A102 so browsers request the revised script.
+
+No machine availability calculations, assignment logic, data models, or business workflows were changed in A102.

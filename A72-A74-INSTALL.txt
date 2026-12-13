@@ -1,0 +1,13 @@
+A72-A74 INSTALLATION
+
+1. Stop WMES.
+2. Back up your entire project and especially the data folder.
+3. Extract this source archive into a separate test directory first. The ZIP contains the project source tree, not your H2 database.
+4. In PowerShell, change to the extracted project root and run:
+   mvn clean package
+   mvn spring-boot:run
+5. Test A72 with a completed production record that has a linked production shortage. Confirm the gross cap is applied per record, then the shortage-based damage deduction is subtracted, and the final amount never falls below zero.
+6. Test A74 with at least one Falzoni production record and one Cutting production record that each have a linked shortage. Confirm each damage percentage uses its own unit.
+7. Only after successful checks should you selectively merge source files into your working project. Do not replace or delete the existing H2 data folder.
+
+The policy form uses fixed A72 eligibility/payout choices. Older policy history is retained. New section/minimum-output/damage-rate columns are nullable and are added by Hibernate schema update.

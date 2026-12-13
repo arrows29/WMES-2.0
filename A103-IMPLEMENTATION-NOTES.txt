@@ -1,0 +1,21 @@
+WMES A103 - FILTER AND EXPORT OPTIONS
+
+Added reusable table filter/export controls to:
+- Idle / Breakdown history
+- Time Study saved standards
+- Available Excess Inventory
+- Open Shortages
+- Excess History
+- Shortage History
+- Master Data records
+
+Controls include free-text search, a field selector based on visible table columns,
+field-value filtering, date range filtering where a source date exists, reset, visible
+record count, and Excel-compatible CSV export of the currently filtered rows.
+
+Date filters use the source record date: idle start date, inventory/shortage plan date,
+and Time Study updated date. Master Data has no creation/update timestamp exposed by
+its existing API, so date controls are disabled there; text and column filters remain.
+
+No database schema or production workflow changes are included. Exports are CSV files
+that open directly in Microsoft Excel; they are not native XLSX workbooks.

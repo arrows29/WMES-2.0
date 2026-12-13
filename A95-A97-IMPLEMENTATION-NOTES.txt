@@ -1,0 +1,9 @@
+WMES 2.0 – A95 to A97 implementation package
+
+A95 – Added independent Cutting and Falzoni production-history filter panels (date range, shift, operator, article), client-side row filtering/counts, and a section-specific Excel export endpoint. Export workbook has the requested 16 columns and calculates net machine runtime by subtracting the union of overlapping Machine Idle / Breakdown intervals for the same machine. Open idle intervals are counted through current Asia/Kolkata time. Follow-up export fix: planning-date parsing now accepts both yyyy-MM-dd and legacy dd-MM-yyyy / dd/MM/yyyy date tokens from sfKey. This prevents records from being filtered out when their planning date differs from their production start date.
+
+A96 – Machine Availability Calculation continues to use MachineAvailabilityHistory, populated by the Supervisor assignment workflow, as the authoritative availability source. Corrected open and closed unavailable interval clipping so all unavailable duration is bounded by the selected report date window.
+
+A97 – Added shift filtering to Machine Availability Calculation. Active shift names are returned from Admin Console ShiftDefinition records and the selected shift scopes scheduled minutes and availability percentage. All Shifts remains the default.
+
+Validation note: Maven is not installed in the build environment, so Java compilation could not be run here. Run Maven tests/build and test against a COPY of the H2 database before deployment. Export endpoint requires Apache POI; poi-ooxml is already declared in pom.xml.

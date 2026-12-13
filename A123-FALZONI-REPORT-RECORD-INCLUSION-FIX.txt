@@ -1,0 +1,25 @@
+A123 - FALZONI REPORT RECORD INCLUSION FIX
+
+Root cause confirmed from the user's /api/sf/runs and /api/reports/shift-performance
+responses: the production endpoint contained Falzoni runs 171 and 172 (both assigned
+B SHIFT, both completed at 18:58 on 2026-12-06) and supplementary Cutting run 174,
+but the report endpoint returned only Cutting run 173. ReportsController required a
+strict overlap with the configured shift window and discarded zero-duration or
+slightly pre-boundary records even when their persisted ProductionRun.shift matched
+the selected shift.
+
+A123 retains normal shift-window clipping and productive-time apportionment when a
+run overlaps a configured shift. When there is no overlap, it now retains the run
+under its persisted assigned shift and derived shift date, including zero-duration
+completed runs. For overnight shifts, timestamps after midnight and before the
+configured end time are attributed to the preceding shift date. The fallback keeps
+the full recorded output for the saved production entry; its elapsed run time remains
+zero when startAt equals endAt.
+
+The report layout and existing YES/NO shortage flag are unchanged. No database rows
+are rewritten. Existing historical records whose endAt is null and are not marked
+IN_PROGRESS remain excluded if the report cannot determine an effective end time.
+
+Validation performed: JavaScript syntax check, ZIP integrity check, and source-level
+inspection of the report query. Maven compilation and live database verification
+were not available in this environment.

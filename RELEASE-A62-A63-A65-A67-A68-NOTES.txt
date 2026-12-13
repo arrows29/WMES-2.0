@@ -1,0 +1,29 @@
+WMES 2.0 UPDATE - A62 / A63 / A65 / A67 / A68
+A66 is intentionally excluded and remains unchanged.
+
+A62 - Planning date completion
+- Falzoni and Cutting planning-date completion percentages are calculated from grouped planning identities (article + plan + SL), rather than raw production-run count divided by raw planning-row count.
+- Completion is based on the aggregate status of required mapped SF Parts / Cutting Parts.
+
+A63 / A65 - Article status colours
+- Falzoni and Cutting Article cards consume separate progress statuses.
+- Not started = red, in progress = amber, completed = green.
+- Status is based on mapped required sub-parts and matching production records for the same planning date, plan and SL.
+
+A67 - Navigation label
+- Sidebar and Idle page heading renamed to "Idle / Breakdown".
+- Existing route and Machine Idle / Breakdown functions are retained.
+- Machine Availability navigation is retained because A66 is explicitly held aside.
+
+A68 - P1/P2 shortage/excess matching
+- Article comparison strips only a leading planning prefix matching P followed by digits and underscore (e.g. P1_, P2_).
+- Original P1/P2 codes remain on inventory records, so shortage ownership/display identity is not changed.
+- Cutting Part, numeric size, side and configured L/R allocation rules remain enforced.
+- Master Article resolution searches planning records by canonical Article across plan identities.
+
+Safety / validation
+- No database files are included or modified by this release.
+- A66 operator assignment workflow is not implemented in this update, per request.
+- JavaScript syntax check passed with node --check.
+- Maven build was not run because Maven is unavailable in the build environment. Java compilation and live database integration therefore remain unverified.
+- Test on a copy of your project and back up the data folder before use.

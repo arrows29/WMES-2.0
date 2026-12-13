@@ -1,0 +1,30 @@
+WMES 2.0 — A56 INCENTIVE CALCULATION ENGINE CORRECTION
+
+Files included:
+- src/main/java/in/wmes/api/IncentivePolicyController.java
+- src/main/java/in/wmes/domain/IncentivePolicy.java
+- src/main/resources/static/app.js
+
+A56 fixes:
+- Applies the selected eligibility criterion to actual output and Time Study standard.
+- Calculates all supported per-record, additional-unit, percentage-point, base-percentage,
+  slab and custom payout methods with unit validation for Falzoni metres and Cutting pieces.
+- Adds an explicit Percentage of Base (%) policy input for BASE_AMOUNT_PERCENTAGE.
+- Shows a clear ineligible reason when a required standard or policy parameter is missing.
+- Prevents incompatible metre/piece payouts from remaining payable.
+- Keeps existing policy effective-date selection and policy history approach.
+
+Install:
+1. Stop WMES.
+2. Back up the project and data/wmes2.mv.db.
+3. Extract ZIP into the project root (folder containing pom.xml), replacing only listed files.
+4. Do not replace the data folder.
+5. Run: mvn clean package
+6. Run: mvn spring-boot:run
+7. Hard-refresh browser (Ctrl+F5).
+
+Database:
+The new nullable percentage_of_base column is added by Hibernate schema update. Existing policy records remain valid; BASE_AMOUNT_PERCENTAGE policies must be edited/revised to set Percentage of Base (%) before they can calculate a payout.
+
+Verification:
+Source-level checks only. Maven compilation and live database testing were not run in this environment.
